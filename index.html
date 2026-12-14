@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Augumentation of Pedagogy with the help of AI — FDP Interactive Session Portal</title>
+  <style>
+    /* ==========================================================================
+       FREEZE INSTRUCTION-02: DARK VIOLET BACKGROUND WITH GOLDEN POROUS TEXTURE
+       ========================================================================== */
+    :root {
+      --bg-violet-deep: #120624;
+      --bg-violet-card: #1c0b36;
+      --bg-violet-elevated: #261047;
+      --bg-violet-glass: rgba(28, 11, 54, 0.92);
+      --gold-primary: #ffd700;
+      --gold-warm: #f5c542;
+      --gold-soft: rgba(255, 215, 0, 0.16);
+      --gold-border: rgba(255, 215, 0, 0.36);
+      --gold-border-strong: rgba(255, 215, 0, 0.72);
+      --text-cream: #fff9e6;
+      --text-ivory: #f3ecff;
+      --text-muted: #d6c8eb;
+      --pink-banner: #ffcce6;
+      --darkblue-banner: #00008b;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-magenta: #ec4899;
+      --accent-indigo: #6366f1;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-gold: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 215, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Dark Violet base with Dual-Layer Golden Porous Pattern */
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-violet-deep);
+      background-image:
+        radial-gradient(rgba(255, 215, 0, 0.14) 1.35px, transparent 1.35px),
+        radial-gradient(rgba(245, 197, 66, 0.09) 2.2px, transparent 2.2px),
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 84% 78%, rgba(255, 215, 0, 0.08), transparent 45%);
+      background-size: 22px 22px, 44px 44px, 100% 100%, 100% 100%;
+      background-position: 0 0, 11px 11px, 0 0, 0 0;
+      color: var(--text-ivory);
+      line-height: 1.68;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Porous surface utility for dense cards & screens */
+    .porous-panel {
+      background-color: var(--bg-violet-card);
+      background-image:
+        radial-gradient(rgba(255, 215, 0, 0.11) 1.1px, transparent 1.1px),
+        radial-gradient(rgba(255, 215, 0, 0.06) 1.8px, transparent 1.8px);
+      background-size: 18px 18px, 36px 36px;
+      background-position: 0 0, 9px 9px;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* ==========================================================================
+       STICKY TOP NAVIGATION & EXPORT TOOLBAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(18, 6, 36, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--gold-border-strong);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffd700 0%, #d97706 100%);
+      color: #120624;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(38, 16, 71, 0.85);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 215, 0, 0.14);
+      color: var(--gold-primary);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+      color: #120624;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.38);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #ffd700 0%, #eab308 100%);
+      color: #120624;
+      border: 1px solid #fff3a1;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(38, 16, 71, 0.9);
+      color: var(--gold-primary);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(255, 215, 0, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SCREEN TRANSITIONS
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .screen-view {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-03: SCREEN-01 LIGHT PINK TOP BANNER + 50PX DARK BLUE MARQUEE
+       ========================================================================== */
+    .pink-hero-banner {
+      background-color: #ffcce6;
+      border: 3px solid #00008b;
+      border-radius: 20px;
+      padding: 20px 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 182, 193, 0.35);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .pink-marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 6px 0 10px;
+      border-bottom: 2px dashed rgba(0, 0, 139, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .pink-marquee-text {
+      font-size: 50px;
+      font-weight: 900;
+      color: #00008b;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      font-family: var(--font-sans);
+      display: inline-block;
+    }
+
+    .speaker-credit-block {
+      color: #00008b;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .speaker-line-1 {
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      margin-bottom: 4px;
+    }
+
+    .speaker-line-2 {
+      font-size: clamp(1rem, 2vw, 1.28rem);
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-09: SANDIP UNIVERSITY NASHIK FDP ACKNOWLEDGMENT BANNER
+       ========================================================================== */
+    .fdp-org-card {
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border-left: 6px solid var(--gold-primary);
+    }
+
+    .org-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold-primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .org-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+      color: var(--gold-primary);
+      margin-bottom: 4px;
+    }
+
+    .org-theme {
+      font-size: 1rem;
+      color: var(--text-cream);
+      font-weight: 600;
+    }
+
+    .org-theme em {
+      color: #fde68a;
+      font-style: italic;
+    }
+
+    .org-date-pill {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(245, 158, 11, 0.1));
+      border: 1.5px solid var(--gold-border-strong);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .org-date-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .org-date-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    .org-mode-val {
+      font-size: 0.78rem;
+      color: var(--text-cream);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-06: FROZEN PDF-1 TOOLBAR & EXPANDABLE 101 GLOSSARY
+       ========================================================================== */
+    .pdf1-control-strip {
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pdf1-info h3 {
+      font-size: 1.08rem;
+      color: var(--gold-primary);
+      margin-bottom: 3px;
+    }
+
+    .pdf1-info p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .pdf1-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .glossary-drawer {
+      display: none;
+      padding: 22px;
+      margin-bottom: 26px;
+      border: 1.5px solid var(--gold-border-strong);
+    }
+
+    .glossary-drawer.open {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .glossary-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: #120624;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+    }
+
+    .filter-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      background: #120624;
+      color: var(--text-muted);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--gold-primary);
+      color: #120624;
+      border-color: var(--gold-primary);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .term-card {
+      background: rgba(18, 6, 36, 0.88);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .term-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .term-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .term-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #120624;
+      background: var(--gold-primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .term-sec {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-warm);
+      font-weight: 700;
+    }
+
+    .term-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-cream);
+      margin-bottom: 4px;
+    }
+
+    .term-def {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Clickable Inline Keyword Badges linked to Frozen PDF-1 */
+    .kw-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold-primary);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.84em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .kw-link:hover {
+      background: var(--gold-primary);
+      color: #120624;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-04: LITERATURE REVIEW & VISUAL ILLUSTRATIONS
+       ========================================================================== */
+    .lit-section {
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      color: var(--gold-primary);
+      font-weight: 900;
+    }
+
+    .lit-para {
+      background: rgba(18, 6, 36, 0.72);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+      color: var(--text-ivory);
+      line-height: 1.78;
+      text-align: justify;
+    }
+
+    .lit-para-label {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .lit-visuals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .visual-figure {
+      background: #120624;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .visual-figure svg {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: #0d041b;
+    }
+
+    .visual-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .ref-drawer {
+      display: none;
+      margin-top: 16px;
+      background: rgba(18, 6, 36, 0.88);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .ref-drawer.open {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ref-list li {
+      padding: 10px 14px;
+      background: rgba(38, 16, 71, 0.65);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-cream);
+    }
+
+    .ref-list a {
+      color: var(--gold-primary);
+      text-decoration: underline;
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-05: SCREEN-02 3D MULTICOLORED INFOGRAPHIC & REFERENCES
+       ========================================================================== */
+    .infographic-stage {
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    .view-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .iso-3d-wrapper {
+      perspective: 1400px;
+      padding: 18px 8px 26px;
+    }
+
+    .iso-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      transform-style: preserve-3d;
+    }
+
+    /* 3D Extruded Multicolored Pillar Cards */
+    .pillar-3d {
+      position: relative;
+      border-radius: 16px;
+      padding: 20px 18px;
+      color: #ffffff;
+      cursor: pointer;
+      transform: rotateX(6deg) rotateY(-5deg);
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .pillar-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      transform: translate3d(8px, 10px, -18px);
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      z-index: -1;
+      transition: transform 0.28s ease;
+    }
+
+    .pillar-3d:hover,
+    .pillar-3d.selected {
+      transform: rotateX(0deg) rotateY(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), 0 0 0 2.5px #ffd700;
+    }
+
+    .p-emerald { background: linear-gradient(145deg, #059669 0%, #065f46 100%); }
+    .p-cyan    { background: linear-gradient(145deg, #0284c7 0%, #155e75 100%); }
+    .p-amber   { background: linear-gradient(145deg, #d97706 0%, #92400e 100%); }
+    .p-magenta { background: linear-gradient(145deg, #db2777 0%, #831843 100%); }
+    .p-indigo  { background: linear-gradient(145deg, #4f46e5 0%, #312e81 100%); }
+    .p-teal    { background: linear-gradient(145deg, #0d9488 0%, #115e59 100%); }
+
+    .pillar-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .pillar-meta {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-bottom: 12px;
+    }
+
+    .pillar-bar-track {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pillar-bar-fill {
+      height: 100%;
+      background: #ffd700;
+      border-radius: 999px;
+    }
+
+    .pillar-detail-box {
+      margin-top: 22px;
+      background: rgba(18, 6, 36, 0.9);
+      border: 1.5px solid var(--gold-border-strong);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    .propositions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .prop-card {
+      background: rgba(18, 6, 36, 0.85);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .prop-num {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #120624;
+      background: var(--gold-primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .central-quote-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(99, 102, 241, 0.22));
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .central-quote-box blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-style: italic;
+      color: var(--text-cream);
+      margin-bottom: 8px;
+    }
+
+    /* Selectable Reference List on Screen-02 */
+    .selectable-ref-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(38, 16, 71, 0.72);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .selectable-ref-item.checked {
+      border-color: var(--gold-primary);
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    .selectable-ref-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #ffd700;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTIONS 05 & 08: SCREEN-03 21 QUESTIONS & 18-SUBJECT ILLUSTRATIONS
+       ========================================================================== */
+    .q-controls-panel {
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .q-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .select-gold {
+      background: #120624;
+      color: var(--gold-primary);
+      border: 1.5px solid var(--gold-border-strong);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .q-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-jump-btn {
+      background: #120624;
+      color: var(--text-cream);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .q-jump-btn:hover {
+      background: var(--gold-primary);
+      color: #120624;
+    }
+
+    .question-card {
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 5px solid var(--gold-primary);
+    }
+
+    .q-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num-badge {
+      background: linear-gradient(135deg, #ffd700, #f59e0b);
+      color: #120624;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-cat-badge {
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.45);
+      color: #e0e7ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .q-title {
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      font-weight: 800;
+      color: var(--text-cream);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .q-pedagogical-insight {
+      background: rgba(18, 6, 36, 0.78);
+      border: 1px solid rgba(255, 215, 0, 0.24);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.91rem;
+      color: var(--text-ivory);
+      margin-bottom: 16px;
+    }
+
+    .q-keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .subjects-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: rgba(18, 6, 36, 0.92);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .subject-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .subject-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subject-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 215, 0, 0.16);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .subject-svg-box {
+      background: #0b0317;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 12px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .subject-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .subject-scenario {
+      font-size: 0.88rem;
+      color: var(--text-ivory);
+      line-height: 1.58;
+    }
+
+    .subject-outcome {
+      font-size: 0.81rem;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    /* ==========================================================================
+       FREEZE INSTRUCTION-07: SCREEN-04 GRATITUDE, FEEDBACK & QUERY FORMS
+       ========================================================================== */
+    .gratitude-banner {
+      padding: 28px 26px;
+      margin-bottom: 24px;
+      text-align: center;
+      border: 1.5px solid var(--gold-border-strong);
+    }
+
+    .gratitude-banner h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+    }
+
+    .gratitude-banner p {
+      max-width: 860px;
+      margin: 0 auto 14px;
+      font-size: 0.98rem;
+      color: var(--text-cream);
+      line-height: 1.75;
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 6, 36, 0.9);
+      border: 1.5px solid var(--gold-border-strong);
+      color: var(--gold-primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .forms-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .form-card {
+      padding: 24px;
+    }
+
+    .form-card h3 {
+      font-size: 1.22rem;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-card-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-warm);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: #120624;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .star-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .star-pick {
+      background: transparent;
+      border: none;
+      font-size: 1.7rem;
+      color: rgba(255, 215, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-pick.lit {
+      color: #ffd700;
+    }
+
+    .form-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+    }
+
+    /* ==========================================================================
+       MODAL POPUP FOR FROZEN PDF-1 KEYWORD DEFINITION & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      border: 2px solid var(--gold-primary);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 215, 0, 0.16);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold-primary);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #120624;
+      color: var(--gold-primary);
+      border: 1.5px solid var(--gold-primary);
+      border-left: 5px solid #10b981;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1500;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .fdp-org-card { grid-template-columns: 1fr; }
+      .form-btn-row { grid-template-columns: 1fr; }
+      .pink-marquee-text { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================================== -->
+  <!-- STICKY NAVIGATION & DOWNLOAD BAR                                       -->
+  <!-- ====================================================================== -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="brand-emblem">AI</div>
+      <div class="brand-meta">
+        <span class="brand-title">AI-Augmented Pedagogy FDP</span>
+        <span class="brand-sub">Sandip University, Nashik • 15–19 Dec 2026</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Session Screens">
+      <button type="button" class="nav-tab active" data-target="screen-01">01 • Welcome &amp; Literature</button>
+      <button type="button" class="nav-tab" data-target="screen-02">02 • 3D Overview &amp; Refs</button>
+      <button type="button" class="nav-tab" data-target="screen-03">03 • 21 Questions &amp; 18 Subjects</button>
+      <button type="button" class="nav-tab" data-target="screen-04">04 • Gratitude &amp; Feedback</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="quickGlossaryBtn" class="btn-outline-gold">📚 101 Glossary</button>
+      <button type="button" id="downloadCompleteHtmlBtn" class="btn-gold">⬇️ Download Complete HTML</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================================================================== -->
+    <!-- SCREEN-01: LIGHT PINK BANNER, LITERATURE REVIEW & 101 FROZEN GLOSSARY -->
+    <!-- ==================================================================== -->
+    <section id="screen-01" class="screen-view active" aria-label="Screen 01 Welcome and Literature Review">
+
+      <!-- FREEZE INSTRUCTION-03: Exact Light Pink Banner + 50px Dark Blue Marquee -->
+      <div class="pink-hero-banner">
+        <div class="pink-marquee-wrap">
+          <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+            <span class="pink-marquee-text">"Augumentation of Pedagogy with the help of AI"</span>
+          </marquee>
+        </div>
+        <div class="speaker-credit-block">
+          <div class="speaker-line-1">Speaker: &nbsp;&nbsp; Prof. Madhukar Kasture</div>
+          <div class="speaker-line-2">Professor Emeritus, JSPM University Pune</div>
+        </div>
+      </div>
+
+      <!-- FREEZE INSTRUCTION-09: Sandip University Nashik Organiser Acknowledgment -->
+      <div class="porous-panel fdp-org-card">
+        <div>
+          <span class="org-kicker">🏛️ National Faculty Development Programme (FDP)</span>
+          <div class="org-title">Organised by: SANDIP UNIVERSITY, NASHIK — SCHOOL OF SCIENCES</div>
+          <div class="org-theme">Theme of FDP: <em>“Empowering Pedagogy and Research Discovery in Science Using Artificial Intelligence”</em></div>
+        </div>
+        <div class="org-date-pill">
+          <div class="org-date-label">FDP Schedule &amp; Session</div>
+          <div class="org-date-val">15–19 December, 2026</div>
+          <div class="org-mode-val">90-Minute Interactive Keynote</div>
+        </div>
+      </div>
+
+      <!-- FREEZE INSTRUCTION-06: Frozen PDF-1 Controls (Toggle Display & Click to Download) -->
+      <div class="porous-panel pdf1-control-strip">
+        <div class="pdf1-info">
+          <h3>📘 Frozen Reference PDF-1: 101 Keywords &amp; Basic Concepts Glossary</h3>
+          <p>Grounded in the 5 FDP discussion categories (Section A: 51 Keywords • Section B: 50 Basic Concepts). Click any golden keyword badge anywhere to inspect its definition.</p>
+        </div>
+        <div class="pdf1-buttons">
+          <button type="button" id="toggleGlossaryBtn" class="btn-gold">👁️ Toggle Display: 101 Keywords &amp; Concepts</button>
+          <button type="button" id="downloadPdf1RefBtn" class="btn-outline-gold">⬇️ Download 101 Concepts Reference (.html)</button>
+        </div>
+      </div>
+
+      <!-- Expandable 101 Keywords & Concepts Drawer -->
+      <div id="glossaryDrawer" class="porous-panel glossary-drawer">
+        <div class="glossary-filters">
+          <input type="text" id="glossarySearchInput" class="search-input" placeholder="Search among 101 keywords & basic concepts (e.g., Human-in-the-loop, Cognitive load, Bias audit)..." />
+          <div class="filter-pill-group">
+            <button type="button" class="filter-pill active" data-gsec="ALL">All (101)</button>
+            <button type="button" class="filter-pill" data-gsec="A">Section A: Keywords (51)</button>
+            <button type="button" class="filter-pill" data-gsec="B">Section B: Basic Concepts (50)</button>
+          </div>
+        </div>
+        <div id="glossaryCountLabel" style="font-size:0.8rem;color:var(--gold-warm);margin-bottom:10px;font-weight:700;">Showing all 101 Frozen Terms</div>
+        <div id="glossaryGrid" class="glossary-grid"></div>
+      </div>
+
+      <!-- FREEZE INSTRUCTION-04: Comprehensive Literature Review (3 Paras of 7-8 lines) + Illustrations + References Toggle -->
+      <article class="porous-panel lit-section">
+        <div class="section-heading">
+          <h2>🔬 Comprehensive Research Literature Review &amp; Pedagogical Synthesis</h2>
+          <button type="button" id="toggleLitRefsBtn" class="btn-outline-gold">📑 Toggle Literature &amp; PDF References (With Links)</button>
+        </div>
+
+        <!-- Paragraph 1: Definitions, Keywords, History -->
+        <div class="lit-para">
+          <span class="lit-para-label">I. Historical Trajectory, Core Definitions &amp; Conceptual Foundations</span><br />
+          The intellectual lineage of <button type="button" class="kw-link" data-kw="6">#6 AI-augmented pedagogy</button> spans seven decades of <button type="button" class="kw-link" data-kw="22">#22 educational technology</button>, evolving from B.F. Skinner’s 1954 mechanical teaching machines and Jaime Carbonell’s 1970 SCHOLAR system to John Anderson’s 1980s cognitive <button type="button" class="kw-link" data-kw="36">#36 intelligent tutoring systems</button>, early-2000s <button type="button" class="kw-link" data-kw="40">#40 learning management systems</button>, and contemporary transformer-based <button type="button" class="kw-link" data-kw="26">#26 generative AI</button> agents. Unlike legacy automation that merely digitizes static lecture delivery, <button type="button" class="kw-link" data-kw="56">#56 AI augmentation versus automation</button> denotes the purposeful integration of machine intelligence to amplify <button type="button" class="kw-link" data-kw="30">#30 human judgement</button>, empathy, and disciplinary mentorship rather than replacing the educator. Anchored in <button type="button" class="kw-link" data-kw="79">#79 human-centred pedagogy</button> and <button type="button" class="kw-link" data-kw="5">#5 AI literacy</button>, modern scholarship (Luckin et al., 2016; Holmes et al., 2019; UNESCO, 2023) defines augmentation as a socio-technical partnership wherein <button type="button" class="kw-link" data-kw="4">#4 AI assistants</button> handle routine scaffolding while faculty orchestrate <button type="button" class="kw-link" data-kw="29">#29 higher-order thinking</button> and <button type="button" class="kw-link" data-kw="16">#16 critical thinking</button>.
+        </div>
+
+        <!-- Paragraph 2: Pedagogical Paradigms, Illustrations & Concrete Examples -->
+        <div class="lit-para">
+          <span class="lit-para-label">II. Theoretical Frameworks, Multimodal Illustrations &amp; Classroom Examples</span><br />
+          Operationalizing Benjamin Bloom’s 1984 “Two-Sigma” mastery benchmark and Lev Vygotsky’s Zone of Proximal Development, <button type="button" class="kw-link" data-kw="43">#43 multimodal AI</button> enables scalable <button type="button" class="kw-link" data-kw="3">#3 adaptive learning</button>, <button type="button" class="kw-link" data-kw="32">#32 hyper-personalization</button>, and <button type="button" class="kw-link" data-kw="100">#100 Universal Design for Learning</button> across heterogeneous classrooms. For example, in undergraduate physics and engineering, <button type="button" class="kw-link" data-kw="83">#83 interactive simulations</button> and <button type="button" class="kw-link" data-kw="52">#52 AI as a learning companion</button> dynamically adjust problem difficulty to optimize <button type="button" class="kw-link" data-kw="14">#14 cognitive load</button>, while in clinical medicine, law, and humanities, conversational agents act as Socratic interlocutors for <button type="button" class="kw-link" data-kw="34">#34 inquiry-based learning</button> and <button type="button" class="kw-link" data-kw="46">#46 problem-based learning</button>. Concurrently, educators leverage <button type="button" class="kw-link" data-kw="57">#57 AI-enabled lesson planning</button>, <button type="button" class="kw-link" data-kw="37">#37 learning analytics</button>, and real-time <button type="button" class="kw-link" data-kw="27">#27 generative feedback</button> to diagnose conceptual <button type="button" class="kw-link" data-kw="39">#39 learning gaps</button> early and sustain <button type="button" class="kw-link" data-kw="50">#50 student-centric learning</button>.
+        </div>
+
+        <!-- Paragraph 3: Challenges, Difficulties & Institutional Remedies -->
+        <div class="lit-para">
+          <span class="lit-para-label">III. Empirical Challenges, Systemic Difficulties &amp; Actionable Remedies</span><br />
+          Despite transformative promise, uncritical deployment introduces severe epistemic and ethical hazards, including probabilistic hallucinations (<button type="button" class="kw-link" data-kw="42">#42 misinformation</button>), <button type="button" class="kw-link" data-kw="7">#7 algorithmic bias</button>, <button type="button" class="kw-link" data-kw="82">#82 intellectual dependence</button> that atrophies independent reasoning, widespread <button type="button" class="kw-link" data-kw="45">#45 plagiarism</button> threatening <button type="button" class="kw-link" data-kw="1">#1 academic integrity</button>, <button type="button" class="kw-link" data-kw="18">#18 data privacy</button> leaks, and an unequal <button type="button" class="kw-link" data-kw="21">#21 digital divide</button> across regional languages. Empirical research (Kasneci et al., 2023; Mollick, 2024; UNESCO, 2024) demonstrates that these difficulties require four coordinated institutional remedies: enforcing mandatory <button type="button" class="kw-link" data-kw="31">#31 human-in-the-loop</button> verification (<button type="button" class="kw-link" data-kw="77">#77 generative AI verification</button>), executing <button type="button" class="kw-link" data-kw="61">#61 assessment redesign</button> toward <button type="button" class="kw-link" data-kw="10">#10 authentic assessment</button> and viva-voce defense, conducting periodic <button type="button" class="kw-link" data-kw="63">#63 bias audits</button>, and building structured <button type="button" class="kw-link" data-kw="74">#74 faculty AI competency</button> under clear <button type="button" class="kw-link" data-kw="81">#81 institutional AI policy</button>.
+        </div>
+
+        <!-- Two Custom Impactful Pedagogical SVG Illustrations -->
+        <div class="lit-visuals-grid">
+          <figure class="visual-figure">
+            <svg viewBox="0 0 640 250" role="img" aria-label="Historical Evolution of Educational Technology to AI-Augmented Pedagogy">
+              <defs>
+                <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="50%" stop-color="#ffd700" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+              <rect x="6" y="6" width="628" height="238" rx="12" fill="#120624" stroke="#ffd700" stroke-opacity="0.35" />
+              <text x="320" y="30" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="bold">EVOLUTION OF PEDAGOGICAL TECHNOLOGY (1954 – 2026)</text>
+              <line x1="55" y1="125" x2="585" y2="125" stroke="url(#goldLine)" stroke-width="4" stroke-linecap="round" />
+              <!-- Node 1 -->
+              <circle cx="80" cy="125" r="14" fill="#06b6d4" />
+              <text x="80" y="129" text-anchor="middle" fill="#0b0317" font-size="10" font-weight="bold">1954</text>
+              <rect x="24" y="54" width="112" height="46" rx="8" fill="#1e1b4b" stroke="#06b6d4" />
+              <text x="80" y="73" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Skinner Machines</text>
+              <text x="80" y="88" text-anchor="middle" fill="#a5f3fc" font-size="9">Linear Drill &amp; Practice</text>
+              <!-- Node 2 -->
+              <circle cx="235" cy="125" r="14" fill="#10b981" />
+              <text x="235" y="129" text-anchor="middle" fill="#0b0317" font-size="10" font-weight="bold">1985</text>
+              <rect x="175" y="152" width="120" height="48" rx="8" fill="#064e3b" stroke="#10b981" />
+              <text x="235" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Rule-Based ITS</text>
+              <text x="235" y="187" text-anchor="middle" fill="#a7f3d0" font-size="9">Cognitive Tutors &amp; Logic</text>
+              <!-- Node 3 -->
+              <circle cx="395" cy="125" r="14" fill="#f59e0b" />
+              <text x="395" y="129" text-anchor="middle" fill="#0b0317" font-size="10" font-weight="bold">2005</text>
+              <rect x="335" y="54" width="120" height="46" rx="8" fill="#451a03" stroke="#f59e0b" />
+              <text x="395" y="73" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Web 2.0 &amp; LMS</text>
+              <text x="395" y="88" text-anchor="middle" fill="#fde68a" font-size="9">MOOCs &amp; Digital Content</text>
+              <!-- Node 4 -->
+              <circle cx="555" cy="125" r="18" fill="#ffd700" stroke="#fff" stroke-width="2" />
+              <text x="555" y="129" text-anchor="middle" fill="#120624" font-size="10" font-weight="bold">2026</text>
+              <rect x="478" y="152" width="144" height="54" rx="8" fill="#3b0764" stroke="#ffd700" stroke-width="1.5" />
+              <text x="550" y="172" text-anchor="middle" fill="#ffd700" font-size="10" font-weight="bold">AI-Augmented Pedagogy</text>
+              <text x="550" y="187" text-anchor="middle" fill="#f3ecff" font-size="9">Multimodal Agents + Human Loop</text>
+            </svg>
+            <figcaption class="visual-caption">Figure 1: Historical paradigm shift from mechanical programmed instruction to Human-in-the-Loop AI-Augmented Pedagogy.</figcaption>
+          </figure>
+
+          <figure class="visual-figure">
+            <svg viewBox="0 0 640 250" role="img" aria-label="Human-in-the-Loop AI-Augmented Classroom Triad">
+              <rect x="6" y="6" width="628" height="238" rx="12" fill="#120624" stroke="#ffd700" stroke-opacity="0.35" />
+              <text x="320" y="30" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="bold">HUMAN-IN-THE-LOOP PEDAGOGICAL AUGMENTATION TRIAD</text>
+              <!-- Triangle Edges -->
+              <polygon points="320,62 135,195 505,195" fill="rgba(255,215,0,0.08)" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,4" />
+              <!-- Top Node: Faculty -->
+              <rect x="225" y="46" width="190" height="44" rx="10" fill="#4f46e5" stroke="#ffd700" stroke-width="1.5" />
+              <text x="320" y="65" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="bold">FACULTY MENTOR (HUMAN)</text>
+              <text x="320" y="80" text-anchor="middle" fill="#fff" font-size="9.5">Ethics, Judgement, Empathy &amp; Design</text>
+              <!-- Left Node: AI Agents -->
+              <rect x="35" y="175" width="205" height="48" rx="10" fill="#065f46" stroke="#10b981" stroke-width="1.5" />
+              <text x="137" y="195" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="bold">AI COPILOTS &amp; AGENTS</text>
+              <text x="137" y="211" text-anchor="middle" fill="#fff" font-size="9.5">Simulations, Scaffolding &amp; Analytics</text>
+              <!-- Right Node: Students -->
+              <rect x="400" y="175" width="205" height="48" rx="10" fill="#831843" stroke="#ec4899" stroke-width="1.5" />
+              <text x="502" y="195" text-anchor="middle" fill="#fbcfe8" font-size="11" font-weight="bold">ACTIVE LEARNER AGENCY</text>
+              <text x="502" y="211" text-anchor="middle" fill="#fff" font-size="9.5">Inquiry, Critical Thinking &amp; Creation</text>
+              <!-- Center Badge -->
+              <circle cx="320" cy="148" r="34" fill="#ffd700" />
+              <text x="320" y="145" text-anchor="middle" fill="#120624" font-size="9.5" font-weight="bold">MEASURABLE</text>
+              <text x="320" y="158" text-anchor="middle" fill="#120624" font-size="9.5" font-weight="bold">LEARNING</text>
+            </svg>
+            <figcaption class="visual-caption">Figure 2: Triadic equilibrium balancing Faculty Oversight, AI Co-Intelligence, and Student Agency.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Toggleable Literature & PDF References Drawer -->
+        <div id="litRefsDrawer" class="ref-drawer">
+          <h4 style="color:var(--gold-primary);margin-bottom:12px;">📚 Research Literature &amp; Frozen PDF Additional Reading References (Click Links to Open)</h4>
+          <ul id="litRefsList" class="ref-list"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SCREEN-02: 3D MULTICOLORED INFOGRAPHIC OVERVIEW & SELECTABLE REFS     -->
+    <!-- ==================================================================== -->
+    <section id="screen-02" class="screen-view" aria-label="Screen 02 3D Session Overview and References">
+      <div class="porous-panel infographic-stage">
+        <div class="section-heading">
+          <div>
+            <h2>🧊 3D Multicolored Session Architecture Infographic (90-Minute Blueprint)</h2>
+            <p style="font-size:0.88rem;color:var(--text-muted);">Interactive 3D overview synthesized from the 21 Guiding Questions FDP Framework. Click any 3D pillar to inspect its scope, timing, and linked concepts.</p>
+          </div>
+          <div class="view-switcher">
+            <button type="button" class="btn-gold" data-infoview="pillars">3D Category Pillars</button>
+            <button type="button" class="btn-outline-gold" data-infoview="timeline">90-Min Time Allocation</button>
+          </div>
+        </div>
+
+        <!-- 3D Multicolored Pillars Grid -->
+        <div id="iso3dContainer" class="iso-3d-wrapper">
+          <div id="iso3dGrid" class="iso-3d-grid"></div>
+        </div>
+
+        <!-- Interactive Selected Pillar Inspector -->
+        <div id="pillarInspector" class="pillar-detail-box"></div>
+
+        <!-- Three Central Propositions -->
+        <div class="propositions-grid">
+          <div class="prop-card">
+            <span class="prop-num">PROPOSITION 01</span>
+            <h4 style="color:var(--gold-primary);margin-bottom:6px;">Augment, Never Replace the Teacher</h4>
+            <p style="font-size:0.88rem;color:var(--text-ivory);">AI must amplify educator capability while preserving <button type="button" class="kw-link" data-kw="30">#30 human judgement</button>, empathy, contextual wisdom, and <button type="button" class="kw-link" data-kw="78">#78 human oversight</button>.</p>
+          </div>
+          <div class="prop-card">
+            <span class="prop-num">PROPOSITION 02</span>
+            <h4 style="color:var(--gold-primary);margin-bottom:6px;">Transform Learning, Not Just Content Volume</h4>
+            <p style="font-size:0.88rem;color:var(--text-ivory);">True value lies in <button type="button" class="kw-link" data-kw="44">#44 personalized learning</button>, deeper <button type="button" class="kw-link" data-kw="34">#34 inquiry-based learning</button>, and actionable <button type="button" class="kw-link" data-kw="76">#76 formative feedback cycles</button> rather than mass-generating slides.</p>
+          </div>
+          <div class="prop-card">
+            <span class="prop-num">PROPOSITION 03</span>
+            <h4 style="color:var(--gold-primary);margin-bottom:6px;">Shared Institutional AI Literacy</h4>
+            <p style="font-size:0.88rem;color:var(--text-ivory);">Responsible adoption requires coordinated <button type="button" class="kw-link" data-kw="5">#5 AI literacy</button> and <button type="button" class="kw-link" data-kw="28">#28 governance</button> across faculty, students, researchers, and academic leaders.</p>
+          </div>
+        </div>
+
+        <!-- Central Message for the Lecture -->
+        <div class="central-quote-box">
+          <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-primary);margin-bottom:6px;">CENTRAL MESSAGE FOR THE 90-MINUTE FDP LECTURE</div>
+          <blockquote>“The future of education is not about teaching students how to use AI alone; it is about reimagining how human beings teach, learn, think, create, evaluate, and solve problems with AI.”</blockquote>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Key Distinction: AI-assisted teaching is not automatically <button type="button" class="kw-link" data-kw="6">#6 AI-augmented pedagogy</button>; augmentation occurs only when learning depth, assessment validity, or accessibility demonstrably improves.</p>
+        </div>
+      </div>
+
+      <!-- Toggleable & Selectable References Module on Screen-02 -->
+      <div class="porous-panel" style="padding:24px;">
+        <div class="section-heading">
+          <div>
+            <h2>📖 Curated &amp; Selectable FDP Reference Repository</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">Toggle the reference panel, check the sources relevant to your department, and export your selected bibliography.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="toggleScreen2RefsBtn" class="btn-gold">🔽 Toggle Selectable References</button>
+            <button type="button" id="exportSelectedRefsBtn" class="btn-outline-gold">📋 Copy Selected References (<span id="selectedRefCount">0</span>)</button>
+          </div>
+        </div>
+        <div id="screen2RefsContainer" style="display:block;"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SCREEN-03: 21 GUIDING QUESTIONS & 18-SUBJECT ILLUSTRATIONS (42 CARDS) -->
+    <!-- ==================================================================== -->
+    <section id="screen-03" class="screen-view" aria-label="Screen 03 21 Guiding Questions and 18 Subject Illustrations">
+      <div class="porous-panel q-controls-panel">
+        <div class="section-heading" style="margin-bottom:14px;">
+          <div>
+            <h2>🎯 Interactive 21 Guiding Questions &amp; 18-Discipline Visual Illustrations</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">Every guiding question (Q1–Q21) features <strong>two subject-specific SVG illustrations &amp; pedagogical blueprints</strong> across all 18 academic disciplines.</p>
+          </div>
+        </div>
+
+        <div class="q-filter-row">
+          <div class="filter-pill-group" id="catFilterGroup">
+            <button type="button" class="filter-pill active" data-qcat="ALL">All 21 Questions</button>
+            <button type="button" class="filter-pill" data-qcat="CAT1">Cat I: Foundations (Q1–Q5)</button>
+            <button type="button" class="filter-pill" data-qcat="CAT2">Cat II: Teaching &amp; Learning (Q6–Q10)</button>
+            <button type="button" class="filter-pill" data-qcat="CAT3">Cat III: Assessment (Q11–Q15)</button>
+            <button type="button" class="filter-pill" data-qcat="CAT4">Cat IV: Ethics (Q16–Q18)</button>
+            <button type="button" class="filter-pill" data-qcat="CAT5">Cat V: Future 2030 (Q19–Q21)</button>
+          </div>
+
+          <select id="subjectFilterSelect" class="select-gold" aria-label="Filter by Academic Discipline">
+            <option value="ALL">All 18 Academic Subjects (42 Illustrations)</option>
+          </select>
+        </div>
+
+        <div id="qJumpStrip" class="q-jump-strip" aria-label="Quick Jump to Question"></div>
+      </div>
+
+      <div id="questionsContainer"></div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SCREEN-04: GRATITUDE, FEEDBACK FORM & QUERY FORM                     -->
+    <!-- ==================================================================== -->
+    <section id="screen-04" class="screen-view" aria-label="Screen 04 Gratitude Feedback and Query Forms">
+      <div class="porous-panel gratitude-banner">
+        <span class="org-kicker">🙏 Vote of Gratitude &amp; Academic Collaboration</span>
+        <h2>Heartfelt Gratitude to Sandip University, Nashik &amp; Esteemed Faculty Participants</h2>
+        <p>
+          On behalf of <strong>Prof. Madhukar Kasture</strong> (Professor Emeritus, JSPM University, Pune), I extend sincere thanks to the Hon’ble Leadership, Dean, Conveners, and Organising Committee of the <strong>School of Sciences, Sandip University, Nashik</strong> for hosting this national Faculty Development Programme on <em>“Empowering Pedagogy and Research Discovery in Science Using Artificial Intelligence”</em> (15–19 December, 2026). My deepest appreciation goes to all participating faculty members, researchers, and academic leaders across the country for your vibrant intellectual engagement.
+        </p>
+        <div class="contact-chips">
+          <button type="button" class="contact-chip" data-copy="mkasture1963@gmail.com">✉️ Email: mkasture1963@gmail.com (Click to Copy)</button>
+          <button type="button" class="contact-chip" data-copy="7588170180">📱 WhatsApp: +91 7588170180 (Click to Copy)</button>
+        </div>
+      </div>
+
+      <div class="forms-dual-grid">
+        <!-- FORM 1: SESSION FEEDBACK FORM -->
+        <form id="sessionFeedbackForm" class="porous-panel form-card">
+          <h3>📝 Form 01: Participant Session Feedback</h3>
+          <p class="form-card-sub">Share your reflections on the 90-minute session. Submit directly via Email or WhatsApp to Prof. Madhukar Kasture.</p>
+
+          <div class="field-group">
+            <label for="fbName">Faculty Name *</label>
+            <input type="text" id="fbName" class="field-input" placeholder="e.g., Dr. Ananya Deshmukh" required />
+          </div>
+          <div class="field-group">
+            <label for="fbDept">Department &amp; Institution *</label>
+            <input type="text" id="fbDept" class="field-input" placeholder="e.g., Dept. of Chemistry, Sandip University, Nashik" required />
+          </div>
+          <div class="field-group">
+            <label>Session Impact Rating (<span id="fbRatingLabel">5 / 5 Stars</span>)</label>
+            <div class="star-row" id="fbStars">
+              <button type="button" class="star-pick lit" data-val="1">★</button>
+              <button type="button" class="star-pick lit" data-val="2">★</button>
+              <button type="button" class="star-pick lit" data-val="3">★</button>
+              <button type="button" class="star-pick lit" data-val="4">★</button>
+              <button type="button" class="star-pick lit" data-val="5">★</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="fbHighlight">Most Impactful Session Module</label>
+            <select id="fbHighlight" class="field-input">
+              <option value="3D Multicolored Session Infographic & Framework">3D Multicolored Session Infographic &amp; Framework</option>
+              <option value="21 Guiding Questions & 18-Subject Illustrations">21 Guiding Questions &amp; 18-Subject Illustrations</option>
+              <option value="101 Keywords & Basic Concepts Frozen Glossary">101 Keywords &amp; Basic Concepts Frozen Glossary</option>
+              <option value="Research Literature Review & Human-in-the-Loop Remedies">Research Literature Review &amp; Human-in-the-Loop Remedies</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="fbComments">Detailed Feedback &amp; Key Takeaways *</label>
+            <textarea id="fbComments" rows="3" class="field-input" placeholder="Share how you plan to apply AI-augmented pedagogy in your courses..." required></textarea>
+          </div>
+
+          <div class="form-btn-row">
+            <button type="button" id="sendFbEmailBtn" class="btn-gold">✉️ Send Feedback via Email</button>
+            <button type="button" id="sendFbWaBtn" class="btn-whatsapp">💬 Send Feedback via WhatsApp</button>
+          </div>
+        </form>
+
+        <!-- FORM 2: ACADEMIC & IMPLEMENTATION QUERY FORM -->
+        <form id="academicQueryForm" class="porous-panel form-card">
+          <h3>❓ Form 02: Academic &amp; AI Implementation Query</h3>
+          <p class="form-card-sub">Have a subject-specific question on AI tools, assessment redesign, or FDP collaboration? Send your query directly.</p>
+
+          <div class="field-group">
+            <label for="qrName">Your Name &amp; Designation *</label>
+            <input type="text" id="qrName" class="field-input" placeholder="e.g., Prof. Rajesh Kulkarni, Associate Professor" required />
+          </div>
+          <div class="field-group">
+            <label for="qrContact">Your Email or WhatsApp Number *</label>
+            <input type="text" id="qrContact" class="field-input" placeholder="e.g., rajesh.k@university.edu / 98XXXXXXXX" required />
+          </div>
+          <div class="field-group">
+            <label for="qrSubject">Subject Domain (18 Disciplines)</label>
+            <select id="qrSubject" class="field-input"></select>
+          </div>
+          <div class="field-group">
+            <label for="qrQuestionRef">Related FDP Guiding Question</label>
+            <select id="qrQuestionRef" class="field-input"></select>
+          </div>
+          <div class="field-group">
+            <label for="qrText">Your Academic Query / Workshop Request *</label>
+            <textarea id="qrText" rows="3" class="field-input" placeholder="Describe your pedagogical challenge, syllabus context, or research query..." required></textarea>
+          </div>
+
+          <div class="form-btn-row">
+            <button type="button" id="sendQrEmailBtn" class="btn-gold">✉️ Send Query via Email</button>
+            <button type="button" id="sendQrWaBtn" class="btn-whatsapp">💬 Send Query via WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- FROZEN PDF-1 DEFINITION MODAL POPUP                                    -->
+  <!-- ====================================================================== -->
+  <div id="kwModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kwModalTitle">
+    <div class="porous-panel modal-box">
+      <button type="button" id="kwModalClose" class="modal-close">✕ Close</button>
+      <div id="kwModalBadge" class="term-num" style="display:inline-block;margin-bottom:8px;">#1 • Section A</div>
+      <h3 id="kwModalTitle" style="font-size:1.35rem;color:var(--gold-primary);margin-bottom:10px;">Term Title</h3>
+      <p id="kwModalDef" style="font-size:0.98rem;color:var(--text-cream);line-height:1.68;margin-bottom:16px;">Definition text.</p>
+      <div style="padding-top:12px;border-top:1px solid var(--gold-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.76rem;color:var(--text-muted);">Source: Frozen PDF-1 (101 AI-Augmented Pedagogy Glossary)</span>
+        <button type="button" id="kwModalOpenAllBtn" class="btn-outline-gold" style="padding:5px 11px;font-size:0.76rem;">Open Full 101 Glossary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BAR -->
+  <div id="toastBar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      /* ======================================================================
+         1. COMPLETE FROZEN DATASET: ALL 101 KEYWORDS & BASIC CONCEPTS (PDF-1)
+         ====================================================================== */
+      const FROZEN_101_TERMS = [
+        // SECTION A: KEYWORDS (1 - 51)
+        { n: 1, s: "A", t: "Academic integrity", d: "Principles and practices that preserve honesty, originality, transparency, and accountability in academic work." },
+        { n: 2, s: "A", t: "Accessibility", d: "Designing learning materials and environments so that learners with diverse abilities and circumstances can participate meaningfully." },
+        { n: 3, s: "A", t: "Adaptive learning", d: "An approach in which learning content, sequence, pace, or support is adjusted in response to learner needs and performance." },
+        { n: 4, s: "A", t: "AI assistant", d: "An AI system that supports tasks such as explaining concepts, generating examples, preparing resources, or providing feedback under human oversight." },
+        { n: 5, s: "A", t: "AI literacy", d: "The knowledge and skills needed to understand, use, evaluate, and question AI systems responsibly." },
+        { n: 6, s: "A", t: "AI-augmented pedagogy", d: "The purposeful integration of AI into teaching and learning to improve educational quality while retaining human judgement and responsibility." },
+        { n: 7, s: "A", t: "Algorithmic bias", d: "Systematic and unfair differences in AI outputs or decisions that arise from data, design, deployment, or context." },
+        { n: 8, s: "A", t: "Analytical reasoning", d: "The ability to examine information, identify relationships, evaluate evidence, and draw logically supported conclusions." },
+        { n: 9, s: "A", t: "Assessment", d: "The systematic collection and interpretation of evidence about learning, achievement, skills, or educational progress." },
+        { n: 10, s: "A", t: "Authentic assessment", d: "Assessment based on meaningful tasks that resemble real-world applications of knowledge and skills." },
+        { n: 11, s: "A", t: "Automated feedback", d: "Feedback generated partly or wholly by software, including AI, in response to learner work or performance." },
+        { n: 12, s: "A", t: "Bias mitigation", d: "Methods and safeguards intended to identify, reduce, or manage unfair bias in data, models, or AI-supported decisions." },
+        { n: 13, s: "A", t: "Chatbot", d: "A conversational software application that responds to user prompts through text or speech, sometimes using generative AI." },
+        { n: 14, s: "A", t: "Cognitive load", d: "The mental effort required by a learner to process information and complete a learning task." },
+        { n: 15, s: "A", t: "Collaborative learning", d: "Learning in which learners work together to construct understanding, solve problems, or produce shared outcomes." },
+        { n: 16, s: "A", t: "Critical thinking", d: "Reasoned and reflective evaluation of claims, evidence, assumptions, arguments, and possible conclusions." },
+        { n: 17, s: "A", t: "Curriculum design", d: "The systematic planning of learning outcomes, content, teaching methods, learning activities, and assessment." },
+        { n: 18, s: "A", t: "Data privacy", d: "The appropriate collection, use, storage, sharing, and protection of personal or sensitive information." },
+        { n: 19, s: "A", t: "Diagnostic assessment", d: "Assessment used to identify prior knowledge, misconceptions, strengths, or learning needs before or during instruction." },
+        { n: 20, s: "A", t: "Differentiated instruction", d: "Adapting teaching methods, resources, or tasks to respond to differences among learners." },
+        { n: 21, s: "A", t: "Digital divide", d: "Unequal access to digital devices, connectivity, skills, accessible content, or supportive learning conditions." },
+        { n: 22, s: "A", t: "Educational technology", d: "Digital tools, systems, and resources used to support teaching, learning, assessment, or educational administration." },
+        { n: 23, s: "A", t: "Experiential learning", d: "Learning through purposeful experience, action, reflection, and application." },
+        { n: 24, s: "A", t: "Faculty development", d: "Structured opportunities for educators to strengthen subject knowledge, pedagogy, assessment, research, and professional practice." },
+        { n: 25, s: "A", t: "Formative assessment", d: "Assessment conducted during learning to identify progress and guide timely improvement." },
+        { n: 26, s: "A", t: "Generative AI", d: "AI capable of producing new content such as text, images, audio, video, code, or other outputs in response to prompts." },
+        { n: 27, s: "A", t: "Generative feedback", d: "AI-produced comments or suggestions intended to help learners understand errors and improve subsequent work." },
+        { n: 28, s: "A", t: "Governance", d: "Policies, roles, procedures, and accountability structures guiding the responsible institutional use of AI." },
+        { n: 29, s: "A", t: "Higher-order thinking", d: "Complex cognitive activity such as analysing, evaluating, creating, synthesising, and solving unfamiliar problems." },
+        { n: 30, s: "A", t: "Human judgement", d: "Context-sensitive reasoning that draws on professional expertise, values, experience, and responsibility." },
+        { n: 31, s: "A", t: "Human-in-the-loop", d: "An arrangement in which a human reviews, supervises, or makes consequential decisions about AI-supported outputs." },
+        { n: 32, s: "A", t: "Hyper-personalization", d: "Fine-grained adaptation of learning experiences to an individual learner's profile, preferences, progress, or context." },
+        { n: 33, s: "A", t: "Inclusion", d: "Ensuring that learners with different backgrounds, abilities, languages, and circumstances can participate and succeed." },
+        { n: 34, s: "A", t: "Inquiry-based learning", d: "Learning organised around questions, investigation, evidence gathering, and reasoned explanation." },
+        { n: 35, s: "A", t: "Instructional design", d: "The systematic design of learning experiences, materials, activities, and assessments to achieve specified outcomes." },
+        { n: 36, s: "A", t: "Intelligent tutoring system", d: "A computer-based learning environment that provides tailored guidance, practice, hints, or feedback." },
+        { n: 37, s: "A", t: "Learning analytics", d: "The collection and analysis of data about learners and learning contexts to understand and improve learning." },
+        { n: 38, s: "A", t: "Learning companion", d: "A digital or AI-enabled support system that assists learners through explanation, practice, reflection, or guidance." },
+        { n: 39, s: "A", t: "Learning gap", d: "A difference between a learner's current knowledge or skill and the expected learning outcome." },
+        { n: 40, s: "A", t: "Learning management system", d: "A digital platform used to organise, deliver, track, and manage courses, learning resources, and learner activity." },
+        { n: 41, s: "A", t: "Learning outcome", d: "A clear statement of what a learner should know, understand, or be able to do after a learning experience." },
+        { n: 42, s: "A", t: "Misinformation", d: "False or inaccurate information, whether shared intentionally or unintentionally." },
+        { n: 43, s: "A", t: "Multimodal AI", d: "AI that can process or generate more than one type of input or output, such as text, images, audio, and video." },
+        { n: 44, s: "A", t: "Personalized learning", d: "Learning planned or adapted to learners' prior knowledge, needs, interests, pace, or goals." },
+        { n: 45, s: "A", t: "Plagiarism", d: "Presenting another person's words, ideas, or work as one's own without appropriate acknowledgement." },
+        { n: 46, s: "A", t: "Problem-based learning", d: "An instructional approach in which learners develop knowledge and skills by investigating a complex, often open-ended problem." },
+        { n: 47, s: "A", t: "Project-based learning", d: "Learning organised around sustained work on a meaningful project that culminates in a product, presentation, or solution." },
+        { n: 48, s: "A", t: "Prompt", d: "An instruction, question, context, or set of constraints provided to an AI system to guide its output." },
+        { n: 49, s: "A", t: "Prompt engineering", d: "The deliberate design and refinement of prompts to obtain more relevant, accurate, and useful AI outputs." },
+        { n: 50, s: "A", t: "Student-centric learning", d: "An approach that places learner needs, agency, participation, and development at the centre of educational design." },
+        { n: 51, s: "A", t: "Summative assessment", d: "Assessment used to judge achievement or learning at the end of a unit, course, or defined period." },
+
+        // SECTION B: BASIC CONCEPTS (52 - 101)
+        { n: 52, s: "B", t: "AI as a learning companion", d: "Using an AI interface to support learner questions, guided practice, revision, reflection, and independent study." },
+        { n: 53, s: "B", t: "AI as a mentor", d: "A limited support role in which AI offers prompts, suggestions, and structured reflection; it does not replace human mentoring relationships." },
+        { n: 54, s: "B", t: "AI as a teaching assistant", d: "Using AI to help an educator prepare examples, explain difficult ideas, draft materials, generate practice tasks, or organise instructional work; the educator remains accountable." },
+        { n: 55, s: "B", t: "AI as an evaluator", d: "Using AI to assist with reviewing learner work against explicit criteria, with human verification for consequential judgements." },
+        { n: 56, s: "B", t: "AI augmentation versus automation", d: "Augmentation strengthens human capability and judgement; automation transfers specified tasks to a system. The two may coexist but are not equivalent." },
+        { n: 57, s: "B", t: "AI-enabled lesson planning", d: "Using AI to draft or refine learning objectives, lesson sequences, examples, activities, and checks for understanding, followed by teacher review." },
+        { n: 58, s: "B", t: "AI-supported content creation", d: "Generating or adapting lecture notes, presentations, worksheets, question banks, case studies, and other learning resources with quality checks." },
+        { n: 59, s: "B", t: "AI-supported research work", d: "Using AI for bounded research tasks such as brainstorming, language editing, coding assistance, or summarising, while verifying evidence and disclosing use where required." },
+        { n: 60, s: "B", t: "Algorithmic accountability", d: "The obligation to explain, monitor, and take responsibility for the effects of algorithmic systems and decisions." },
+        { n: 61, s: "B", t: "Assessment redesign", d: "Revising assessment tasks and criteria so they measure intended learning even when learners have access to AI tools." },
+        { n: 62, s: "B", t: "Authentic task design", d: "Creating assessments that require application, context, process evidence, reflection, demonstration, or professional judgement rather than only generic answers." },
+        { n: 63, s: "B", t: "Bias audit", d: "A structured examination of data, model outputs, and decisions for unfair patterns across relevant learner groups or contexts." },
+        { n: 64, s: "B", t: "Classroom interaction", d: "The exchanges among educators, learners, peers, and learning resources through which questions, explanations, feedback, and participation occur." },
+        { n: 65, s: "B", t: "Collaborative knowledge construction", d: "The process by which learners build shared understanding through discussion, evidence, negotiation, and joint work." },
+        { n: 66, s: "B", t: "Continuous evaluation", d: "Ongoing collection of evidence about learner progress across activities and time, rather than relying only on a final examination." },
+        { n: 67, s: "B", t: "Curriculum alignment", d: "The deliberate consistency among intended learning outcomes, teaching-learning activities, content, and assessment." },
+        { n: 68, s: "B", t: "Data minimisation", d: "Collecting and retaining only the personal data necessary for a clearly defined educational purpose." },
+        { n: 69, s: "B", t: "Data-informed intervention", d: "An educational action selected using relevant learner evidence, interpreted carefully and combined with professional judgement." },
+        { n: 70, s: "B", t: "Diagnostic use of AI", d: "Using AI-supported analysis to help identify prior knowledge, misconceptions, learning needs, or areas requiring further assessment." },
+        { n: 71, s: "B", t: "Digital pedagogy", d: "The design and practice of teaching and learning in which digital technologies meaningfully shape educational activities." },
+        { n: 72, s: "B", t: "Ethical AI use", d: "Using AI in ways that respect rights, fairness, privacy, transparency, safety, academic integrity, and human responsibility." },
+        { n: 73, s: "B", t: "Experiential learning design", d: "Planning activities in which learners act, observe consequences, reflect, and apply insights to new situations." },
+        { n: 74, s: "B", t: "Faculty AI competency", d: "An educator's ability to select, use, evaluate, and govern AI tools in ways that support disciplinary and pedagogical goals." },
+        { n: 75, s: "B", t: "Feedback loop", d: "A recurring process in which evidence of performance informs feedback, learner action, and subsequent teaching or learning decisions." },
+        { n: 76, s: "B", t: "Formative feedback cycle", d: "A sequence of eliciting evidence, interpreting it, giving actionable feedback, and allowing learners to use that feedback." },
+        { n: 77, s: "B", t: "Generative AI verification", d: "Checking AI outputs against authoritative sources, disciplinary knowledge, calculations, and context before using or sharing them." },
+        { n: 78, s: "B", t: "Human oversight", d: "Meaningful human review and authority over AI-supported processes, especially where decisions affect learners' opportunities or outcomes." },
+        { n: 79, s: "B", t: "Human-centred pedagogy", d: "An educational approach that prioritises human development, relationships, agency, dignity, and context when selecting teaching methods and technologies." },
+        { n: 80, s: "B", t: "Inclusive AI-supported learning", d: "Designing AI-enabled activities and resources to accommodate differences in language, ability, connectivity, culture, and access." },
+        { n: 81, s: "B", t: "Institutional AI policy", d: "A formal framework specifying permitted uses, prohibited practices, responsibilities, privacy safeguards, review procedures, and disclosure expectations." },
+        { n: 82, s: "B", t: "Intellectual dependence", d: "Over-reliance on external tools or systems in ways that may reduce independent effort, reasoning, or skill development." },
+        { n: 83, s: "B", t: "Interactive simulation", d: "A computer-based representation of a process or system that allows learners to manipulate variables and observe outcomes." },
+        { n: 84, s: "B", t: "Interdisciplinary application", d: "Using a common AI-supported pedagogical principle while adapting examples, methods, and safeguards to the requirements of different disciplines." },
+        { n: 85, s: "B", t: "Learning pathway", d: "A planned sequence of learning activities and resources designed to help a learner progress toward specified outcomes." },
+        { n: 86, s: "B", t: "Learning personalization workflow", d: "A cycle of understanding learner needs, selecting suitable resources or tasks, observing performance, and adapting support." },
+        { n: 87, s: "B", t: "Learning progress monitoring", d: "Tracking evidence of learner development over time to identify progress, stagnation, or a need for support." },
+        { n: 88, s: "B", t: "Learning-resource curation", d: "Selecting, organising, checking, and contextualising resources so that they are relevant, accurate, accessible, and aligned with outcomes." },
+        { n: 89, s: "B", t: "Metacognitive reflection", d: "Learners' deliberate consideration of how they think, learn, monitor understanding, and regulate their strategies." },
+        { n: 90, s: "B", t: "Model limitations", d: "Known or possible weaknesses of an AI system, including errors, incomplete knowledge, bias, poor contextual fit, and inconsistent outputs." },
+        { n: 91, s: "B", t: "Pedagogical decision-making", d: "Choosing teaching strategies, activities, resources, and assessments based on learning goals, learner context, evidence, and professional judgement." },
+        { n: 92, s: "B", t: "Peer learning", d: "Learning through interaction, explanation, feedback, and collaboration among learners." },
+        { n: 93, s: "B", t: "Predictive learning analytics", d: "Using patterns in learner data to estimate possible future outcomes or risks, with careful attention to uncertainty and bias." },
+        { n: 94, s: "B", t: "Professional development ecosystem", d: "The connected institutional opportunities, communities, resources, and support that enable educators to improve their practice over time." },
+        { n: 95, s: "B", t: "Quality assurance of AI materials", d: "A review process checking generated educational content for accuracy, relevance, clarity, inclusivity, alignment, and appropriate attribution." },
+        { n: 96, s: "B", t: "Responsible AI adoption", d: "The planned introduction and continuing review of AI systems with attention to educational value, risk, governance, and stakeholder needs." },
+        { n: 97, s: "B", t: "Student agency", d: "A learner's capacity to make informed choices, set goals, take responsibility, and actively shape their learning." },
+        { n: 98, s: "B", t: "Teaching-learning-assessment integration", d: "The alignment of instruction, learner activity, and assessment so that each reinforces the intended learning outcomes." },
+        { n: 99, s: "B", t: "Transparency of AI use", d: "Clearly communicating when and how AI has contributed to educational content, feedback, assessment, or decisions." },
+        { n: 100, s: "B", t: "Universal Design for Learning", d: "A framework for designing flexible learning environments with multiple means of engagement, representation, and action or expression." },
+        { n: 101, s: "B", t: "Virtual learning environment", d: "A digital space that brings together learning content, communication, activities, assessment, and learner support." }
+      ];
+
+      /* ======================================================================
+         2. REFERENCES LIST (PDF-1 ADDITIONAL READING + LITERATURE REVIEW)
+         ====================================================================== */
+      const FDP_REFERENCES = [
+        { id: "R1", tag: "Policy & Governance", title: "UNESCO (2023). Guidance for Generative AI in Education and Research. Human-centred guidance on opportunities, risks, policy, and institutional readiness.", url: "https://unesdoc.unesco.org/ark:/48223/pf0000386693" },
+        { id: "R2", tag: "Teacher Competency", title: "UNESCO (2024). AI Competency Framework for Teachers. Framework for teacher competencies involving human-centred mindset, ethics, foundations, pedagogy, and professional learning.", url: "https://www.unesco.org/en/articles/ai-competency-framework-teachers" },
+        { id: "R3", tag: "Student Competency", title: "UNESCO (2024). AI Competency Framework for Students. Student competencies in human-centred use, ethics, techniques, and system design.", url: "https://www.unesco.org/en/articles/ai-competency-framework-students" },
+        { id: "R4", tag: "Digital Ecosystem", title: "OECD (2023). OECD Digital Education Outlook 2023: Towards an Effective Digital Education Ecosystem.", url: "https://www.oecd.org/education/digital-education-outlook/" },
+        { id: "R5", tag: "AIED Foundations", title: "Holmes, W., Bialik, M., & Fadel, C. (2019). Artificial Intelligence in Education: Promises and Implications for Teaching and Learning. Center for Curriculum Redesign.", url: "https://curriculumredesign.org/our-work/artificial-intelligence-in-education/" },
+        { id: "R6", tag: "AIED Theory", title: "Luckin, R., Holmes, W., Griffiths, M., & Forcier, L. B. (2016). Intelligence Unleashed: An Argument for AI in Education. Pearson.", url: "https://www.pearson.com/content/dam/one-dot-com/one-dot-com/global/Files/about-pearson/innovation/open-ideas/Intelligence-Unleashed-v15-Web.pdf" },
+        { id: "R7", tag: "Inclusive Design", title: "CAST (2024). Universal Design for Learning (UDL) Guidelines Version 3.0. Inclusive and flexible learning design.", url: "https://udlguidelines.cast.org/" },
+        { id: "R8", tag: "Ethical AI & Data", title: "European Commission (2022). Ethical Guidelines on the Use of Artificial Intelligence and Data in Teaching and Learning for Educators.", url: "https://education.ec.europa.eu/news/ethical-guidelines-on-the-use-of-artificial-intelligence-and-data-in-teaching-and-learning-for-educators" },
+        { id: "R9", tag: "LLM Research", title: "Kasneci, E. et al. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. Learning and Individual Differences, 103, 102274.", url: "https://doi.org/10.1016/j.lindif.2023.102274" },
+        { id: "R10", tag: "Co-Intelligence", title: "Mollick, E. (2024). Co-Intelligence: Living and Working with AI. Portfolio / Penguin Random House.", url: "https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/" },
+        { id: "R11", tag: "Mastery Learning", title: "Bloom, B. S. (1984). The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring. Educational Researcher, 13(6), 4–16.", url: "https://doi.org/10.3102/0013189X013006004" },
+        { id: "R12", tag: "Teaching Machines", title: "Skinner, B. F. (1954). The Science of Learning and the Art of Teaching. Harvard Educational Review, 24(2), 86–97.", url: "https://psycnet.apa.org/record/1955-02993-001" }
+      ];
+
+      /* ======================================================================
+         3. 3D INFOGRAPHIC PILLAR DATA (PDF-2 90-MINUTE ARCHITECTURE)
+         ====================================================================== */
+      const PILLAR_DATA = [
+        {
+          id: "P1", cls: "p-emerald", catKey: "CAT1", level: "Basic Level", time: "15 Mins (16.7%)", pct: 65,
+          title: "Category I: Understanding the Foundations",
+          qs: "Questions 1 – 5",
+          summary: "Establishes conceptual clarity between traditional instruction, technology-enabled teaching, AI-driven automation, and true human-centred AI-augmented pedagogy across disciplines.",
+          keywords: [6, 56, 4, 52, 53, 55, 84]
+        },
+        {
+          id: "P2", cls: "p-cyan", catKey: "CAT2", level: "Intermediate Level", time: "20 Mins (22.2%)", pct: 85,
+          title: "Category II: AI Applications in Teaching & Learning",
+          qs: "Questions 6 – 10",
+          summary: "Demonstrates generative lesson planning, Socratic classroom engagement, adaptive learning pathways, experiential/inquiry projects, and AI-built interactive virtual labs.",
+          keywords: [57, 58, 50, 3, 32, 34, 46, 83]
+        },
+        {
+          id: "P3", cls: "p-amber", catKey: "CAT3", level: "Application Level", time: "20 Mins (22.2%)", pct: 85,
+          title: "Category III: Assessment, Evaluation & Productivity",
+          qs: "Questions 11 – 15",
+          summary: "Covers diagnostic, formative, and summative assessment augmentation, rubric-aligned feedback reliability, higher-order cognitive tasks, predictive gap interventions, and faculty research productivity.",
+          keywords: [19, 25, 51, 11, 27, 29, 39, 59]
+        },
+        {
+          id: "P4", cls: "p-magenta", catKey: "CAT4", level: "Advanced Level", time: "15 Mins (16.7%)", pct: 65,
+          title: "Category IV: Critical Thinking, Ethics & Responsible Use",
+          qs: "Questions 16 – 18",
+          summary: "Addresses cognitive offloading and intellectual dependence, hallucinations, algorithmic bias, privacy, copyright, and authentic assessment redesign in an AI-ubiquitous world.",
+          keywords: [16, 82, 42, 7, 18, 1, 61, 62]
+        },
+        {
+          id: "P5", cls: "p-indigo", catKey: "CAT5", level: "Expert Level", time: "15 Mins (16.7%)", pct: 65,
+          title: "Category V: Future Directions & Transformation 2030",
+          qs: "Questions 19 – 21",
+          summary: "Envisions multilingual equity bridging the digital divide, stakeholder competency frameworks, and the institutional transformation roadmap toward an AI-augmented university in 2030.",
+          keywords: [21, 33, 80, 74, 5, 28, 81, 96]
+        },
+        {
+          id: "P6", cls: "p-teal", catKey: "ALL", level: "Synthesis", time: "5 Mins (5.5%)", pct: 35,
+          title: "Concluding Reflection & Audience Interaction",
+          qs: "Live Synthesis (Total = 90 Mins)",
+          summary: "Interactive faculty synthesis: identifying one discipline-specific augmentation pilot, one assessment redesign commitment, and one institutional ethical safeguard.",
+          keywords: [31, 78, 89, 98, 99]
+        }
+      ];
+
+      /* ======================================================================
+         4. CUSTOM SVG GENERATOR FOR ALL 18 ACADEMIC DISCIPLINES
+         ====================================================================== */
+      function buildSubjectSvg(subject, qNum, tagLine) {
+        const pal = {
+          "Civil Engineering":      { c1: "#f59e0b", c2: "#38bdf8", bg: "#0f172a" },
+          "Mechanical Engineering": { c1: "#fb923c", c2: "#34d399", bg: "#111827" },
+          "Forensic Sciences":      { c1: "#f43f5e", c2: "#38bdf8", bg: "#14091c" },
+          "Health Sciences":        { c1: "#10b981", c2: "#a7f3d0", bg: "#071a16" },
+          "Medical Sciences":       { c1: "#ef4444", c2: "#60a5fa", bg: "#160b18" },
+          "History":                { c1: "#eab308", c2: "#f97316", bg: "#1a1107" },
+          "Geography":              { c1: "#22c55e", c2: "#06b6d4", bg: "#071921" },
+          "Geology":                { c1: "#d97706", c2: "#a855f7", bg: "#170d1e" },
+          "Botany":                 { c1: "#4ade80", c2: "#facc15", bg: "#081c0f" },
+          "Zoology":                { c1: "#2dd4bf", c2: "#fb7185", bg: "#09191f" },
+          "Mathematics":            { c1: "#818cf8", c2: "#ffd700", bg: "#0e0a24" },
+          "Law":                    { c1: "#ffd700", c2: "#c084fc", bg: "#160926" },
+          "Commerce":               { c1: "#38bdf8", c2: "#4ade80", bg: "#0a1626" },
+          "Banking and Finance":    { c1: "#ffd700", c2: "#10b981", bg: "#0b1917" },
+          "Management":             { c1: "#c084fc", c2: "#fb923c", bg: "#170b24" },
+          "Psychology":             { c1: "#f472b6", c2: "#38bdf8", bg: "#190a21" },
+          "Biotechnology":          { c1: "#06b6d4", c2: "#a3e635", bg: "#07191e" },
+          "Pharmacy":               { c1: "#34d399", c2: "#f472b6", bg: "#091a19" }
+        }[subject] || { c1: "#ffd700", c2: "#38bdf8", bg: "#120624" };
+
+        let graphic = "";
+        switch (subject) {
+          case "Civil Engineering":
+            graphic = `
+              <polygon points="40,125 140,65 240,125 340,65 420,125" fill="none" stroke="${pal.c1}" stroke-width="2.5"/>
+              <line x1="40" y1="125" x2="420" y2="125" stroke="${pal.c2}" stroke-width="3"/>
+              <line x1="140" y1="65" x2="140" y2="125" stroke="${pal.c1}" stroke-width="2"/>
+              <line x1="240" y1="65" x2="240" y2="125" stroke="${pal.c2}" stroke-dasharray="4,3" stroke-width="2"/>
+              <line x1="340" y1="65" x2="340" y2="125" stroke="${pal.c1}" stroke-width="2"/>
+              <circle cx="140" cy="65" r="5" fill="#ffd700"/><circle cx="240" cy="125" r="6" fill="#ef4444"/><circle cx="340" cy="65" r="5" fill="#ffd700"/>
+              <text x="240" y="146" text-anchor="middle" fill="#fde68a" font-size="10">AI Finite-Element Load &amp; Truss Deflection Node</text>`;
+            break;
+          case "Mechanical Engineering":
+            graphic = `
+              <circle cx="125" cy="95" r="34" fill="none" stroke="${pal.c1}" stroke-width="3" stroke-dasharray="8,4"/>
+              <circle cx="125" cy="95" r="12" fill="${pal.c1}"/>
+              <path d="M210,125 Q250,55 310,72 T410,115" fill="none" stroke="${pal.c2}" stroke-width="3"/>
+              <rect x="205" y="60" width="210" height="70" fill="none" stroke="rgba(255,255,255,0.2)"/>
+              <text x="310" y="146" text-anchor="middle" fill="#a7f3d0" font-size="10">AI-Coupled Carnot P-V Curve &amp; Rotor Telemetry</text>`;
+            break;
+          case "Forensic Sciences":
+            graphic = `
+              <polyline points="40,120 85,120 98,62 110,120 155,120 172,50 186,120 245,120 262,70 278,120 340,120 356,55 372,120 420,120" fill="none" stroke="${pal.c1}" stroke-width="2.5"/>
+              <circle cx="172" cy="50" r="5" fill="#ffd700"/><circle cx="356" cy="55" r="5" fill="#38bdf8"/>
+              <text x="230" y="146" text-anchor="middle" fill="#fecdd3" font-size="10">AI STR DNA Allele Peak &amp; Evidence Chain Verification</text>`;
+            break;
+          case "Health Sciences":
+            graphic = `
+              <polygon points="80,55 380,55 315,92 145,92" fill="rgba(16,185,129,0.25)" stroke="${pal.c1}" stroke-width="2"/>
+              <polygon points="145,96 315,96 275,130 185,130" fill="rgba(56,189,248,0.25)" stroke="${pal.c2}" stroke-width="2"/>
+              <text x="230" y="78" text-anchor="middle" fill="#fff" font-size="10">Population Screening Cohort (N=10,000)</text>
+              <text x="230" y="117" text-anchor="middle" fill="#a7f3d0" font-size="10">AI Risk Stratification &amp; Intervention</text>
+              <text x="230" y="146" text-anchor="middle" fill="#d1fae5" font-size="10">Epidemiological Triage &amp; Preventive Health Model</text>`;
+            break;
+          case "Medical Sciences":
+            graphic = `
+              <polyline points="35,98 110,98 128,98 142,56 158,132 174,78 190,98 285,98 302,60 318,128 334,84 350,98 425,98" fill="none" stroke="${pal.c1}" stroke-width="2.8"/>
+              <rect x="205" y="52" width="76" height="32" rx="6" fill="rgba(96,165,250,0.22)" stroke="${pal.c2}"/>
+              <text x="243" y="72" text-anchor="middle" fill="#dbeafe" font-size="9.5">OSCE Clinical AI</text>
+              <text x="230" y="146" text-anchor="middle" fill="#fecaca" font-size="10">Differential Diagnosis Tree &amp; Waveform Analysis</text>`;
+            break;
+          case "History":
+            graphic = `
+              <line x1="55" y1="92" x2="405" y2="92" stroke="${pal.c1}" stroke-width="3"/>
+              <circle cx="95" cy="92" r="10" fill="${pal.c1}"/><circle cx="230" cy="92" r="10" fill="${pal.c2}"/><circle cx="365" cy="92" r="10" fill="#ffd700"/>
+              <text x="95" y="72" text-anchor="middle" fill="#fef08a" font-size="9.5">Primary Archival Text</text>
+              <text x="230" y="122" text-anchor="middle" fill="#fed7aa" font-size="9.5">AI Cross-Corroboration</text>
+              <text x="365" y="72" text-anchor="middle" fill="#fff" font-size="9.5">Historiographical Synthesis</text>
+              <text x="230" y="146" text-anchor="middle" fill="#fde68a" font-size="10">Source Triangulation &amp; Bias Detection Timeline</text>`;
+            break;
+          case "Geography":
+            graphic = `
+              <ellipse cx="230" cy="92" rx="150" ry="42" fill="none" stroke="${pal.c2}" stroke-width="2"/>
+              <ellipse cx="230" cy="92" rx="100" ry="26" fill="rgba(34,197,94,0.2)" stroke="${pal.c1}" stroke-width="2"/>
+              <ellipse cx="230" cy="92" rx="45" ry="12" fill="rgba(255,215,0,0.35)" stroke="#ffd700" stroke-width="2"/>
+              <text x="230" y="146" text-anchor="middle" fill="#a5f3fc" font-size="10">AI GIS Elevation Contours &amp; Watershed Simulation</text>`;
+            break;
+          case "Geology":
+            graphic = `
+              <rect x="75" y="52" width="310" height="20" fill="#78350f" stroke="#ffd700"/>
+              <rect x="75" y="72" width="310" height="22" fill="#4c1d95" stroke="#c084fc"/>
+              <rect x="75" y="94" width="310" height="24" fill="#1e3a8a" stroke="#38bdf8"/>
+              <text x="230" y="66" text-anchor="middle" fill="#fef3c7" font-size="9.5">Alluvial Sandstone Strata (Quaternary)</text>
+              <text x="230" y="87" text-anchor="middle" fill="#f3e8ff" font-size="9.5">Deccan Basalt Intrusion Layer</text>
+              <text x="230" y="110" text-anchor="middle" fill="#dbeafe" font-size="9.5">Precambrian Crystalline Basement</text>
+              <text x="230" y="146" text-anchor="middle" fill="#fde68a" font-size="10">AI Borehole Stratigraphy &amp; Mineral Core Classification</text>`;
+            break;
+          case "Botany":
+            graphic = `
+              <line x1="230" y1="128" x2="230" y2="56" stroke="${pal.c1}" stroke-width="3"/>
+              <ellipse cx="185" cy="96" rx="38" ry="15" transform="rotate(-24 185 96)" fill="rgba(74,222,128,0.28)" stroke="${pal.c1}" stroke-width="2"/>
+              <ellipse cx="275" cy="82" rx="38" ry="15" transform="rotate(24 275 82)" fill="rgba(250,204,21,0.25)" stroke="${pal.c2}" stroke-width="2"/>
+              <circle cx="230" cy="54" r="9" fill="#ffd700"/>
+              <text x="230" y="146" text-anchor="middle" fill="#bbf7d0" font-size="10">AI Taxonomic Venation &amp; Photosynthetic Flux Model</text>`;
+            break;
+          case "Zoology":
+            graphic = `
+              <circle cx="230" cy="62" r="14" fill="${pal.c1}"/><text x="230" y="66" text-anchor="middle" fill="#042f2e" font-size="9" font-weight="bold">Apex</text>
+              <line x1="230" y1="76" x2="140" y2="112" stroke="${pal.c2}" stroke-width="2"/>
+              <line x1="230" y1="76" x2="320" y2="112" stroke="${pal.c2}" stroke-width="2"/>
+              <circle cx="140" cy="116" r="13" fill="${pal.c2}"/><circle cx="320" cy="116" r="13" fill="#ffd700"/>
+              <text x="230" y="146" text-anchor="middle" fill="#99f6e4" font-size="10">AI Trophic Food-Web Dynamics &amp; Phylogenetic Tree</text>`;
+            break;
+          case "Mathematics":
+            graphic = `
+              <line x1="55" y1="92" x2="405" y2="92" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+              <line x1="230" y1="48" x2="230" y2="132" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+              <path d="M65,120 C130,40 190,140 230,92 C270,44 330,140 395,60" fill="none" stroke="${pal.c2}" stroke-width="3"/>
+              <circle cx="230" cy="92" r="5" fill="${pal.c1}"/>
+              <text x="230" y="146" text-anchor="middle" fill="#e0e7ff" font-size="10">AI Symbolic Proof Explorer &amp; Eigenfunction Phase Plot</text>`;
+            break;
+          case "Law":
+            graphic = `
+              <line x1="230" y1="52" x2="230" y2="124" stroke="${pal.c1}" stroke-width="3"/>
+              <line x1="125" y1="72" x2="335" y2="72" stroke="${pal.c1}" stroke-width="3"/>
+              <polygon points="125,72 102,108 148,108" fill="rgba(192,132,252,0.3)" stroke="${pal.c2}" stroke-width="2"/>
+              <polygon points="335,72 312,108 358,108" fill="rgba(255,215,0,0.3)" stroke="${pal.c1}" stroke-width="2"/>
+              <text x="230" y="146" text-anchor="middle" fill="#f3e8ff" font-size="10">AI Statutory Precedent Weighing &amp; Hallucination Audit</text>`;
+            break;
+          case "Commerce":
+            graphic = `
+              <rect x="65" y="64" width="85" height="48" rx="8" fill="rgba(56,189,248,0.22)" stroke="${pal.c1}"/>
+              <rect x="188" y="64" width="85" height="48" rx="8" fill="rgba(74,222,128,0.22)" stroke="${pal.c2}"/>
+              <rect x="311" y="64" width="85" height="48" rx="8" fill="rgba(255,215,0,0.22)" stroke="#ffd700"/>
+              <line x1="150" y1="88" x2="188" y2="88" stroke="#ffd700" stroke-width="2.5"/>
+              <line x1="273" y1="88" x2="311" y2="88" stroke="#ffd700" stroke-width="2.5"/>
+              <text x="107" y="92" text-anchor="middle" fill="#fff" font-size="9.5">Supply Chain</text>
+              <text x="230" y="92" text-anchor="middle" fill="#fff" font-size="9.5">AI Demand</text>
+              <text x="353" y="92" text-anchor="middle" fill="#fff" font-size="9.5">Omnichannel</text>
+              <text x="230" y="146" text-anchor="middle" fill="#bae6fd" font-size="10">AI Predictive Commerce Value-Chain Simulation</text>`;
+            break;
+          case "Banking and Finance":
+            graphic = `
+              <rect x="85" y="96" width="32" height="32" fill="${pal.c2}"/>
+              <rect x="145" y="78" width="32" height="50" fill="${pal.c2}"/>
+              <rect x="205" y="64" width="32" height="64" fill="${pal.c1}"/>
+              <polyline points="85,112 160,86 225,70 305,56 375,68" fill="none" stroke="#ffd700" stroke-width="3"/>
+              <text x="230" y="146" text-anchor="middle" fill="#fde68a" font-size="10">AI Credit Risk Stress-Testing &amp; Yield Curve Analytics</text>`;
+            break;
+          case "Management":
+            graphic = `
+              <polygon points="230,48 310,90 230,132 150,90" fill="rgba(192,132,252,0.24)" stroke="${pal.c1}" stroke-width="2.5"/>
+              <circle cx="230" cy="90" r="14" fill="${pal.c2}"/>
+              <text x="230" y="94" text-anchor="middle" fill="#120624" font-size="9" font-weight="bold">KPI</text>
+              <text x="230" y="146" text-anchor="middle" fill="#f3e8ff" font-size="10">AI Strategic Balanced Scorecard &amp; Case Simulation</text>`;
+            break;
+          case "Psychology":
+            graphic = `
+              <path d="M65,124 Q150,122 195,74 Q230,42 265,74 Q310,122 395,124" fill="rgba(244,114,182,0.22)" stroke="${pal.c1}" stroke-width="2.8"/>
+              <line x1="230" y1="52" x2="230" y2="124" stroke="${pal.c2}" stroke-dasharray="4,3" stroke-width="2"/>
+              <text x="230" y="146" text-anchor="middle" fill="#fbcfe8" font-size="10">Cognitive Load Bell Curve &amp; Metacognitive Scaffolding</text>`;
+            break;
+          case "Biotechnology":
+            graphic = `
+              <path d="M70,72 Q125,42 180,72 T290,72 T400,72" fill="none" stroke="${pal.c1}" stroke-width="2.8"/>
+              <path d="M70,108 Q125,138 180,108 T290,108 T400,108" fill="none" stroke="${pal.c2}" stroke-width="2.8"/>
+              <line x1="125" y1="58" x2="125" y2="122" stroke="#ffd700" stroke-width="1.8"/>
+              <line x1="235" y1="58" x2="235" y2="122" stroke="#ffd700" stroke-width="1.8"/>
+              <line x1="345" y1="58" x2="345" y2="122" stroke="#ffd700" stroke-width="1.8"/>
+              <text x="230" y="146" text-anchor="middle" fill="#a5f3fc" font-size="10">AI Protein Folding &amp; CRISPR Guide-RNA Design</text>`;
+            break;
+          case "Pharmacy":
+            graphic = `
+              <path d="M65,122 Q115,46 175,68 T385,118" fill="none" stroke="${pal.c1}" stroke-width="3"/>
+              <line x1="65" y1="74" x2="395" y2="74" stroke="${pal.c2}" stroke-dasharray="5,4" stroke-width="1.8"/>
+              <text x="330" y="68" fill="#fbcfe8" font-size="9">Therapeutic Window</text>
+              <text x="230" y="146" text-anchor="middle" fill="#a7f3d0" font-size="10">AI Pharmacokinetic ADME Curve &amp; Drug-Target Docking</text>`;
+            break;
+        }
+
+        return `<svg viewBox="0 0 460 158" role="img" aria-label="${subject} Illustration for Q${qNum}">
+          <rect x="2" y="2" width="456" height="154" rx="10" fill="${pal.bg}" stroke="${pal.c1}" stroke-opacity="0.45"/>
+          <text x="14" y="22" fill="#ffd700" font-size="10.5" font-weight="bold">${subject.toUpperCase()} • Q${qNum} VISUAL MODEL</text>
+          <text x="446" y="22" text-anchor="end" fill="#cbd5e1" font-size="9.5">${tagLine}</text>
+          ${graphic}
+        </svg>`;
+      }
+
+      /* ======================================================================
+         5. COMPLETE 21 GUIDING QUESTIONS + 42 SUBJECT ILLUSTRATIONS (18 SUBJECTS)
+         ====================================================================== */
+      const GUIDING_QUESTIONS_21 = [
+        {
+          qNum: 1, cat: "CAT1", catLabel: "Category I — Understanding the Foundations (Basic Level)",
+          question: "What is AI-Augmented Pedagogy, and how is it different from traditional teaching, technology-enabled teaching, and AI-driven teaching?",
+          insight: "Traditional teaching relies on one-to-many lecture transmission; technology-enabled teaching digitizes slides/LMS; AI-driven teaching automates instruction without human oversight; whereas AI-augmented pedagogy harmonizes human educator wisdom with AI co-intelligence to elevate learning quality.",
+          kws: [6, 56, 79, 22],
+          subjects: [
+            {
+              name: "Civil Engineering", tag: "Structural Design Studio",
+              scenario: "Instead of static chalkboard truss derivations (traditional) or passive PDF slides (tech-enabled), faculty use an AI structural copilot where students iteratively test bridge load paths while the professor critiques safety factors and real-world soil realities.",
+              outcome: "Shifts students from rote formula plugging to human-verified structural judgement."
+            },
+            {
+              name: "History", tag: "Archival Historiography",
+              scenario: "Rather than letting an LLM write a generic essay (AI-driven), the historian guides students to use AI to translate 19th-century vernacular letters while students independently cross-verify colonial biases against primary archives.",
+              outcome: "Preserves historical empathy and source criticism while accelerating multilingual archival access."
+            }
+          ]
+        },
+        {
+          qNum: 2, cat: "CAT1", catLabel: "Category I — Understanding the Foundations (Basic Level)",
+          question: "Why does education need AI augmentation? What are the major limitations of conventional teaching-learning practices that AI can potentially address?",
+          insight: "Conventional uniform-pace classrooms struggle with large class sizes, delayed feedback, static textbooks, and unaddressed individual cognitive load. AI augmentation resolves the 'one-size-fits-all' bottleneck through real-time scaffolding.",
+          kws: [14, 20, 39, 75],
+          subjects: [
+            {
+              name: "Mechanical Engineering", tag: "Thermodynamics Lab",
+              scenario: "In a 120-student class, conventional grading delays feedback by weeks. An AI diagnostic tutor identifies whether a student’s Rankine cycle error stems from steam-table interpolation or entropy conceptual gaps within seconds.",
+              outcome: "Eliminates delayed feedback loops and reduces extraneous cognitive load."
+            },
+            {
+              name: "Psychology", tag: "Cognitive Load & Scaffolding",
+              scenario: "Conventional lectures overwhelm working memory when introducing statistical psychometrics. AI dynamically chunks multivariate concepts into scaffolded micro-exercises matched to each student’s Zone of Proximal Development.",
+              outcome: "Prevents cognitive overload and boosts self-efficacy among diverse learners."
+            }
+          ]
+        },
+        {
+          qNum: 3, cat: "CAT1", catLabel: "Category I — Understanding the Foundations (Basic Level)",
+          question: "Can Artificial Intelligence act as a teaching assistant, learning companion, mentor, evaluator, and research collaborator? What should its role be in each situation?",
+          insight: "AI can serve effectively as a Teaching Assistant, Learning Companion, and bounded Research Collaborator, whereas in Mentoring and Evaluation its role must remain strictly advisory under mandatory Human-in-the-Loop authority.",
+          kws: [54, 52, 53, 55, 59, 31],
+          subjects: [
+            {
+              name: "Medical Sciences", tag: "Clinical Ward & OSCE Prep",
+              scenario: "AI acts as a Learning Companion simulating patient histories for 24/7 practice, while the senior clinician serves as the irreplaceable human Mentor teaching bedside empathy and validating final OSCE clinical evaluations.",
+              outcome: "Clear boundary between AI practice simulation and human clinical accountability."
+            },
+            {
+              name: "Law", tag: "Moot Court & Legal Drafting",
+              scenario: "AI serves as a Teaching Assistant generating hypothetical constitutional fact patterns and as a bounded Research Collaborator indexing statutes, while faculty evaluate oral advocacy and ethical reasoning.",
+              outcome: "Prevents automated grading errors while multiplying moot court preparation depth."
+            }
+          ]
+        },
+        {
+          qNum: 4, cat: "CAT1", catLabel: "Category I — Understanding the Foundations (Basic Level)",
+          question: "How can AI contribute to the three fundamental dimensions of education: teaching, learning, and assessment?",
+          insight: "True curriculum alignment integrates AI across all three pillars: co-designing lesson sequences in Teaching, enabling interactive inquiry in Learning, and supporting continuous diagnostic evidence in Assessment.",
+          kws: [98, 67, 57, 66],
+          subjects: [
+            {
+              name: "Mathematics", tag: "Multivariable Calculus",
+              scenario: "Teaching: Faculty co-generate visual vector-field animations. Learning: Students explore interactive step-by-step symbolic hints. Assessment: Continuous diagnostic quizzes adapt to pinpoint partial-derivative misconceptions.",
+              outcome: "Seamless triad alignment connecting visualization, practice, and mastery."
+            },
+            {
+              name: "Commerce", tag: "Accounting & Business Analytics",
+              scenario: "Teaching: AI drafts realistic GST & balance-sheet case datasets. Learning: Students query an AI financial tutor on ratio anomalies. Assessment: Rubric-guided continuous evaluation of audit reports.",
+              outcome: "Integrates real-world commercial datasets across instruction and evaluation."
+            }
+          ]
+        },
+        {
+          qNum: 5, cat: "CAT1", catLabel: "Category I — Understanding the Foundations (Basic Level)",
+          question: "Is AI augmentation relevant to every academic discipline? How can its applications differ across Mathematics, Statistics, Languages, Social Sciences, Engineering, Medicine, Management, and Humanities?",
+          insight: "While the core human-centred pedagogical principles are universal, AI augmentation must be tailored to each discipline's epistemology—from formal proof verification in STEM to hermeneutic debate in Humanities.",
+          kws: [84, 71, 91, 43],
+          subjects: [
+            {
+              name: "Biotechnology", tag: "Molecular & Genomic Lab",
+              scenario: "AI augments wet-lab pedagogy by predicting protein folding structures (AlphaFold-style models) and optimizing PCR primer design before students enter the biosafety laboratory.",
+              outcome: "Bridges in-silico computational biology with hands-on wet-lab experimentation."
+            },
+            {
+              name: "Geography", tag: "Spatial & Climate Systems",
+              scenario: "AI processes satellite multispectral imagery and regional monsoon datasets so students can model urban heat islands and flood-plain vulnerability in their own district.",
+              outcome: "Transforms static map reading into dynamic geospatial inquiry."
+            }
+          ]
+        },
+        {
+          qNum: 6, cat: "CAT2", catLabel: "Category II — AI Applications in Teaching and Learning (Intermediate Level)",
+          question: "How can teachers use generative AI to design effective lesson plans, lecture notes, presentations, assignments, question banks, and learning resources?",
+          insight: "Educators use structured prompt engineering to draft Bloom-aligned lesson plans, tiered question banks, and local case studies, followed by rigorous faculty quality assurance and verification.",
+          kws: [57, 58, 49, 95],
+          subjects: [
+            {
+              name: "Pharmacy", tag: "Pharmacology Lesson & Bank",
+              scenario: "Faculty prompt generative AI to construct a 90-minute lesson plan on antihypertensive drug interactions, complete with MCQs mapped to Bloom’s taxonomy, then verify every dosage against pharmacopoeial standards.",
+              outcome: "Cuts prep time by 50% while maintaining 100% clinical accuracy via faculty review."
+            },
+            {
+              name: "Management", tag: "Harvard-Style Case Authoring",
+              scenario: "Professors generate localized Indian MSME supply-chain disruption cases with instructor teaching notes and role-play briefs tailored to MBA specialization tracks.",
+              outcome: "Replaces outdated foreign textbooks with contextualized regional business cases."
+            }
+          ]
+        },
+        {
+          qNum: 7, cat: "CAT2", catLabel: "Category II — AI Applications in Teaching and Learning (Intermediate Level)",
+          question: "How can AI help transform a conventional classroom into an interactive, engaging, student-centric learning environment?",
+          insight: "AI converts passive monologues into active dialogic classrooms through live Socratic polling, AI devil’s-advocate debates, and collaborative peer knowledge construction.",
+          kws: [50, 64, 65, 13],
+          subjects: [
+            {
+              name: "Botany", tag: "Field Flora Identification",
+              scenario: "During campus biodiversity walks, students capture leaf/flower photos into a multimodal AI botanical assistant to debate taxonomic keys and medicinal ethnobotany in small peer groups.",
+              outcome: "Turns passive lectures into active field-based collaborative discovery."
+            },
+            {
+              name: "Banking and Finance", tag: "Live Monetary Policy Simulation",
+              scenario: "An AI central-bank simulator reacts in real time to student teams adjusting repo rates and CRR, sparking lively classroom debate on inflation vs. credit growth.",
+              outcome: "Transforms macroeconomic theory into high-engagement decision-making."
+            }
+          ]
+        },
+        {
+          qNum: 8, cat: "CAT2", catLabel: "Category II — AI Applications in Teaching and Learning (Intermediate Level)",
+          question: "How can AI facilitate personalized and adaptive learning by considering individual differences in students' abilities, learning speeds, interests, and prior knowledge?",
+          insight: "By combining initial diagnostic checks with continuous learning analytics, AI curates individualized learning pathways, pacing, and multilingual explanations without stigmatizing learners.",
+          kws: [44, 3, 32, 85, 86],
+          subjects: [
+            {
+              name: "Zoology", tag: "Comparative Anatomy Pathways",
+              scenario: "Students with strong biology backgrounds advance straight to evolutionary physiology, while peers needing foundational support receive interactive 3D chordate organ comparisons and bilingual terminology glossaries.",
+              outcome: "Supports diverse prior knowledge levels within the same cohort."
+            },
+            {
+              name: "Civil Engineering", tag: "Geotechnical Soil Mechanics",
+              scenario: "An adaptive problem engine adjusts foundation-settlement calculations based on each student’s speed and accuracy, offering visual Mohr-circle hints whenever shear-strength errors recur.",
+              outcome: "Ensures every student masters core safety calculations at their optimal pace."
+            }
+          ]
+        },
+        {
+          qNum: 9, cat: "CAT2", catLabel: "Category II — AI Applications in Teaching and Learning (Intermediate Level)",
+          question: "How can AI support experiential, inquiry-based, problem-based, project-based, and collaborative learning?",
+          insight: "AI scaffolds complex open-ended investigations by helping student teams formulate testable hypotheses, analyze noisy real-world datasets, and document iterative project milestones.",
+          kws: [23, 34, 46, 47, 15],
+          subjects: [
+            {
+              name: "Geology", tag: "Mineral Exploration PBL",
+              scenario: "Student teams investigate a simulated mineral-prospecting dataset, using AI to correlate seismic, geochemical, and stratigraphic logs before defending their drilling proposal.",
+              outcome: "Mirrors authentic geological industry exploration workflows."
+            },
+            {
+              name: "Health Sciences", tag: "Community Epidemiology Project",
+              scenario: "Students design a district-level maternal nutrition intervention project, using AI to analyze public health survey patterns and co-create culturally sensitive awareness materials.",
+              outcome: "Connects classroom biostatistics with experiential community health impact."
+            }
+          ]
+        },
+        {
+          qNum: 10, cat: "CAT2", catLabel: "Category II — AI Applications in Teaching and Learning (Intermediate Level)",
+          question: "How can teachers use AI to develop interactive simulations, virtual laboratories, intelligent tutoring systems, educational games, and subject-specific learning environments?",
+          insight: "Even without coding expertise, faculty can use generative AI to build browser-based interactive simulations and virtual labs that let students manipulate variables safely and observe immediate outcomes.",
+          kws: [83, 36, 101, 73],
+          subjects: [
+            {
+              name: "Forensic Sciences", tag: "Virtual Crime-Scene Lab",
+              scenario: "Faculty generate an interactive virtual crime-scene simulation where students collect trace fibers, run virtual GC-MS toxicology spectra, and test chain-of-custody hypotheses.",
+              outcome: "Provides unlimited safe practice before physical forensic lab exams."
+            },
+            {
+              name: "Mechanical Engineering", tag: "CNC & Fluid Dynamics Sandbox",
+              scenario: "An AI-built interactive Reynolds-number and airfoil simulator allows students to adjust fluid velocity and viscosity sliders to observe laminar-to-turbulent transition live.",
+              outcome: "Makes abstract Navier-Stokes phenomena visually intuitive."
+            }
+          ]
+        },
+        {
+          qNum: 11, cat: "CAT3", catLabel: "Category III — Assessment, Evaluation and Academic Productivity (Application Level)",
+          question: "How can AI augment formative assessment, summative assessment, diagnostic assessment, and continuous evaluation without compromising academic standards?",
+          insight: "AI scales frequent low-stakes diagnostic and formative checks while keeping high-stakes summative judgements anchored in explicit faculty rubrics, audit trails, and human verification.",
+          kws: [19, 25, 51, 66, 55],
+          subjects: [
+            {
+              name: "Banking and Finance", tag: "Portfolio Valuation Rubrics",
+              scenario: "AI conducts weekly formative checks on students’ discounted cash-flow models, flagging formula logic flaws early, while faculty grade final summative investment committee defenses.",
+              outcome: "Raises summative quality through continuous formative checkpoints."
+            },
+            {
+              name: "Medical Sciences", tag: "Diagnostic Pre-Clinical Checks",
+              scenario: "Before anatomy dissection labs, a 5-minute AI diagnostic quiz identifies anatomical misconceptions so demonstrators tailor table-side coaching immediately.",
+              outcome: "Maximizes hands-on laboratory efficiency and clinical readiness."
+            }
+          ]
+        },
+        {
+          qNum: 12, cat: "CAT3", catLabel: "Category III — Assessment, Evaluation and Academic Productivity (Application Level)",
+          question: "Can AI provide meaningful feedback on students' answers, assignments, projects, presentations, programming exercises, and research work? How reliable is such feedback?",
+          insight: "AI delivers rapid, granular formative feedback on structure, code syntax, and rubric alignment, but its reliability diminishes on nuanced context or novel arguments—requiring faculty verification.",
+          kws: [11, 27, 76, 77, 90],
+          subjects: [
+            {
+              name: "Law", tag: "Legal Brief & IRAC Feedback",
+              scenario: "Students submit draft legal memorials to an AI rubric checker that evaluates Issue-Rule-Application-Conclusion (IRAC) structure, while the professor audits substantive case-law interpretation.",
+              outcome: "Improves writing structure rapidly while preventing citation hallucinations."
+            },
+            {
+              name: "Biotechnology", tag: "Bioinformatics Python Pipelines",
+              scenario: "An AI code reviewer gives instant line-by-line feedback on Biopython sequence-alignment scripts, highlighting memory bottlenecks before faculty evaluate biological validity.",
+              outcome: "Accelerates computational debugging without masking conceptual errors."
+            }
+          ]
+        },
+        {
+          qNum: 13, cat: "CAT3", catLabel: "Category III — Assessment, Evaluation and Academic Productivity (Application Level)",
+          question: "How can AI help teachers develop higher-order thinking skills, including critical thinking, creativity, analytical reasoning, problem-solving, and decision-making?",
+          insight: "By asking students to critique flawed AI outputs, compare competing hypotheses, and defend trade-offs under constraints, AI becomes a catalyst for evaluation and synthesis rather than passive recall.",
+          kws: [29, 16, 8, 89],
+          subjects: [
+            {
+              name: "Management", tag: "Crisis Decision War-Gaming",
+              scenario: "Students confront an AI-generated corporate supply-chain & PR crisis containing deliberate red herrings, requiring them to exercise analytical reasoning and ethical stakeholder prioritization.",
+              outcome: "Trains executive decision-making under ambiguity."
+            },
+            {
+              name: "Forensic Sciences", tag: "Critiquing Flawed AI Reports",
+              scenario: "Faculty present an AI-drafted forensic toxicology report with subtle statistical contamination flaws; students must detect every analytical fallacy and cross-examine the findings.",
+              outcome: "Builds rigorous scientific skepticism and courtroom-ready critical thinking."
+            }
+          ]
+        },
+        {
+          qNum: 14, cat: "CAT3", catLabel: "Category III — Assessment, Evaluation and Academic Productivity (Application Level)",
+          question: "How can Al be used to identify learning gaps, predict academic difficulties, monitor student progress, and provide timely academic interventions?",
+          insight: "Predictive learning analytics synthesize LMS engagement, quiz trajectories, and attendance patterns to trigger compassionate, data-informed human mentoring before a student fails.",
+          kws: [39, 37, 93, 87, 69],
+          subjects: [
+            {
+              name: "Health Sciences", tag: "Early Academic Triage",
+              scenario: "Learning analytics detect declining quiz mastery in human physiology by Week 4, prompting faculty advisors to schedule peer-mentoring and concept-bridge workshops before mid-terms.",
+              outcome: "Reduces course attrition through proactive, empathetic intervention."
+            },
+            {
+              name: "Mathematics", tag: "Prerequisite Gap Mapping",
+              scenario: "Diagnostic AI maps errors in differential equations back to specific trigonometric or integration gaps, assigning targeted 15-minute refresher modules.",
+              outcome: "Heals foundational gaps rather than letting students fall irreversibly behind."
+            }
+          ]
+        },
+        {
+          qNum: 15, cat: "CAT3", catLabel: "Category III — Assessment, Evaluation and Academic Productivity (Application Level)",
+          question: "How can faculty members use AI to improve their own productivity in curriculum development, teaching preparation, research, academic administration, and professional development?",
+          insight: "AI streamlines Outcome-Based Education (OBE) CO-PO mapping, literature synthesis, grant formatting, and accreditation documentation, freeing faculty hours for deep research and student mentorship.",
+          kws: [17, 59, 24, 88, 94],
+          subjects: [
+            {
+              name: "Pharmacy", tag: "OBE Curriculum & Literature Synthesis",
+              scenario: "Faculty use AI to map PCI syllabus outcomes to Bloom levels and cluster 150 recent pharmacovigilance papers by mechanism, accelerating both curriculum revision and review-article drafting.",
+              outcome: "Reclaims 6–8 hours weekly for wet-lab supervision and grant writing."
+            },
+            {
+              name: "History", tag: "Multilingual Archive Indexing",
+              scenario: "Researchers use OCR + AI summarization to catalog regional Marathi, Persian, and English archival manuscripts, building searchable digital humanities repositories.",
+              outcome: "Expands scholarly productivity while preserving primary-source rigor."
+            }
+          ]
+        },
+        {
+          qNum: 16, cat: "CAT4", catLabel: "Category IV — Critical Thinking, Ethics and Responsible Use (Advanced Level)",
+          question: "Does the use of AI promote independent thinking and intellectual development, or does excessive dependence on AI weaken students' creativity, reasoning, originality, and problem-solving abilities?",
+          insight: "Unstructured AI use causes cognitive offloading and intellectual dependence; structured 'think-first, AI-second' pedagogy strengthens metacognition, originality, and deep reasoning.",
+          kws: [82, 97, 89, 16],
+          subjects: [
+            {
+              name: "Psychology", tag: "Metacognitive 'Think-First' Protocol",
+              scenario: "Students must submit their own initial hypothesis and reasoning log before consulting an AI critique partner, then reflect metacognitively on how their thinking evolved.",
+              outcome: "Prevents cognitive atrophy and strengthens independent analytical self-regulation."
+            },
+            {
+              name: "Commerce", tag: "Original Market Strategy Defense",
+              scenario: "Students cannot submit generic AI business plans; they must conduct primary local merchant interviews and use AI only to stress-test their original pricing assumptions.",
+              outcome: "Anchors creativity in primary field evidence rather than boilerplate text."
+            }
+          ]
+        },
+        {
+          qNum: 17, cat: "CAT4", catLabel: "Category IV — Critical Thinking, Ethics and Responsible Use (Advanced Level)",
+          question: "How can educational institutions address AI-related challenges such as hallucinations, misinformation, algorithmic bias, data privacy, copyright, plagiarism, and academic integrity?",
+          insight: "Institutions must pair clear AI governance policies and data minimization with mandatory citation/transparency disclosures, bias audits, and human verification workflows.",
+          kws: [42, 7, 18, 45, 1, 81, 63, 99],
+          subjects: [
+            {
+              name: "Medical Sciences", tag: "Patient Privacy & Hallucination Guard",
+              scenario: "Clinical trainees follow strict data minimization—never uploading identifiable patient records to public LLMs—and verify every AI-cited clinical guideline against PubMed/Cochrane.",
+              outcome: "Protects HIPAA/patient confidentiality and eliminates fabricated medical citations."
+            },
+            {
+              name: "Law", tag: "Fake Citation & Bias Audit",
+              scenario: "Law students audit AI-generated case summaries to detect fabricated judicial precedents ('hallucinated citations') and examine sentencing-algorithm bias across demographics.",
+              outcome: "Instills professional legal ethics and algorithmic accountability."
+            }
+          ]
+        },
+        {
+          qNum: 18, cat: "CAT4", catLabel: "Category IV — Critical Thinking, Ethics and Responsible Use (Advanced Level)",
+          question: "How should teachers redesign teaching strategies and assessment practices when students have access to powerful AI tools that can generate answers, solve problems, write code, and produce academic content?",
+          insight: "Assessment must pivot from static take-home products to authentic, process-evidenced tasks: oral viva defenses, live laboratory demonstrations, localized fieldwork, and AI-interaction logs.",
+          kws: [61, 62, 10, 99, 9],
+          subjects: [
+            {
+              name: "Civil Engineering", tag: "Site-Specific Design + Oral Viva",
+              scenario: "Instead of generic textbook beam problems, students design a retaining wall for an actual Nashik campus slope with local soil test data, followed by a 10-minute faculty viva defense.",
+              outcome: "Renders copy-paste AI answers obsolete while testing true engineering competence."
+            },
+            {
+              name: "Botany", tag: "Herbarium Specimen & Process Portfolio",
+              scenario: "Assessment combines physical herbarium collection, geo-tagged field notes, microscopic sectioning live in lab, and a transparent log of how AI assisted in key verification.",
+              outcome: "Evaluates authentic tactile and observational botanical mastery."
+            }
+          ]
+        },
+        {
+          qNum: 19, cat: "CAT5", catLabel: "Category V — Future Directions and Institutional Transformation (Expert Level)",
+          question: "How can AI augmentation help bridge educational inequalities and improve access to quality education for students from different geographical, linguistic, socioeconomic, and educational backgrounds?",
+          insight: "Multilingual voice-enabled AI tutors, low-bandwidth offline models, and UDL-compliant assistive tools democratize world-class mentorship for rural, first-generation, and differently-abled learners.",
+          kws: [21, 33, 2, 80, 100],
+          subjects: [
+            {
+              name: "Geography", tag: "Multilingual Rural Climate Atlas",
+              scenario: "Vernacular Marathi/Hindi AI interfaces allow rural undergraduate students to query global IPCC climate datasets and local watershed maps in their mother tongue.",
+              outcome: "Breaks the English-language barrier in scientific data literacy."
+            },
+            {
+              name: "Health Sciences", tag: "Assistive UDL Health Modules",
+              scenario: "AI generates sign-language avatars, audio descriptions, and simplified regional-language health literacy guides for visually or hearing-impaired allied health students.",
+              outcome: "Operationalizes inclusive Universal Design for Learning across diverse learners."
+            }
+          ]
+        },
+        {
+          qNum: 20, cat: "CAT5", catLabel: "Category V — Future Directions and Institutional Transformation (Expert Level)",
+          question: "What competencies should teachers, students, researchers, academic leaders, and policymakers develop to become responsible and effective participants in an AI-augmented education ecosystem?",
+          insight: "Aligned with UNESCO’s AI Competency Frameworks, stakeholders need human-centred ethics, prompt & verification literacy, pedagogical redesign skills, and institutional governance capacity.",
+          kws: [74, 5, 72, 28, 96],
+          subjects: [
+            {
+              name: "Biotechnology", tag: "Researcher Bio-AI Governance",
+              scenario: "Faculty and doctoral scholars build competency in dual-use biosecurity screening, reproducible AI data pipelines, and transparent disclosure of AI tools in peer-reviewed publications.",
+              outcome: "Aligns cutting-edge bioscience discovery with global ethical standards."
+            },
+            {
+              name: "Management", tag: "Academic Leadership AI Strategy",
+              scenario: "Deans and department heads develop competencies in ROI evaluation, faculty development ecosystems, and equitable compute allocation across disciplines.",
+              outcome: "Equips academic leaders to guide sustainable institutional adoption."
+            }
+          ]
+        },
+        {
+          qNum: 21, cat: "CAT5", catLabel: "Category V — Future Directions and Institutional Transformation (Expert Level)",
+          question: "What would an ideal AI-augmented educational institution look like in 2030? What changes would be required in pedagogy, curriculum, assessment, faculty development, infrastructure, governance, and institutional culture to achieve this vision?",
+          insight: "The 2030 university is an ethical, inclusive, human-centred learning ecosystem featuring dynamic outcome-aligned curricula, continuous authentic assessment, sovereign academic AI infrastructure, and lifelong faculty learning communities.",
+          kws: [17, 28, 81, 94, 96, 79],
+          subjects: [
+            {
+              name: "Geology", tag: "2030 Digital-Twin Earth Campus",
+              scenario: "By 2030, Geology departments integrate campus IoT seismic sensors, AI digital-twin terrain labs, and field expeditions into a living curriculum governed by open-science standards.",
+              outcome: "Unites physical field geology with real-time AI planetary intelligence."
+            },
+            {
+              name: "Zoology", tag: "2030 Biodiversity Observatory Hub",
+              scenario: "Students, faculty, and citizen-science AI acoustic/camera-trap networks collaborate across Indian ecosystems to monitor wildlife corridors and publish open biodiversity data.",
+              outcome: "Transforms the university into a living hub of conservation pedagogy and discovery."
+            }
+          ]
+        }
+      ];
+
+      const ALL_18_SUBJECTS = [
+        "Civil Engineering", "Mechanical Engineering", "Forensic Sciences",
+        "Health Sciences", "Medical Sciences", "History",
+        "Geography", "Geology", "Botany",
+        "Zoology", "Mathematics", "Law",
+        "Commerce", "Banking and Finance", "Management",
+        "Psychology", "Biotechnology", "Pharmacy"
+      ];
+
+      /* ======================================================================
+         6. HELPER FUNCTIONS: TOAST, MODAL & TERM LOOKUP
+         ====================================================================== */
+      const toastBar = document.getElementById("toastBar");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastBar.textContent = msg;
+        toastBar.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBar.classList.remove("show"), 2700);
+      }
+
+      const kwModalBackdrop = document.getElementById("kwModalBackdrop");
+      const kwModalBadge = document.getElementById("kwModalBadge");
+      const kwModalTitle = document.getElementById("kwModalTitle");
+      const kwModalDef = document.getElementById("kwModalDef");
+
+      function openTermModal(termNumber) {
+        const item = FROZEN_101_TERMS.find(x => x.n === Number(termNumber));
+        if (!item) return;
+        kwModalBadge.textContent = `#${item.n} • ${item.s === "A" ? "Section A: Keyword" : "Section B: Basic Concept"}`;
+        kwModalTitle.textContent = item.t;
+        kwModalDef.textContent = item.d;
+        kwModalBackdrop.classList.add("open");
+      }
+
+      document.getElementById("kwModalClose").addEventListener("click", () => kwModalBackdrop.classList.remove("open"));
+      kwModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === kwModalBackdrop) kwModalBackdrop.classList.remove("open");
+      });
+
+      document.getElementById("kwModalOpenAllBtn").addEventListener("click", () => {
+        kwModalBackdrop.classList.remove("open");
+        switchScreen("screen-01");
+        const drawer = document.getElementById("glossaryDrawer");
+        drawer.classList.add("open");
+        drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.addEventListener("click", (e) => {
+        const kwBtn = e.target.closest("[data-kw]");
+        if (kwBtn) {
+          openTermModal(kwBtn.dataset.kw);
+        }
+      });
+
+      /* ======================================================================
+         7. SCREEN NAVIGATION
+         ====================================================================== */
+      const navTabs = document.querySelectorAll(".nav-tab");
+      const screenViews = document.querySelectorAll(".screen-view");
+
+      function switchScreen(targetId) {
+        navTabs.forEach(t => t.classList.toggle("active", t.dataset.target === targetId));
+        screenViews.forEach(s => s.classList.toggle("active", s.id === targetId));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navTabs.forEach(tab => {
+        tab.addEventListener("click", () => switchScreen(tab.dataset.target));
+      });
+
+      document.getElementById("quickGlossaryBtn").addEventListener("click", () => {
+        switchScreen("screen-01");
+        const drawer = document.getElementById("glossaryDrawer");
+        drawer.classList.add("open");
+        setTimeout(() => drawer.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+      });
+
+      /* ======================================================================
+         8. SCREEN-01: RENDER 101 GLOSSARY, TOGGLE & DOWNLOAD PDF-1 REFERENCE
+         ====================================================================== */
+      const glossaryGrid = document.getElementById("glossaryGrid");
+      const glossarySearchInput = document.getElementById("glossarySearchInput");
+      const glossaryCountLabel = document.getElementById("glossaryCountLabel");
+      let activeGlossarySec = "ALL";
+
+      function renderGlossary() {
+        const q = glossarySearchInput.value.trim().toLowerCase();
+        const filtered = FROZEN_101_TERMS.filter(item => {
+          const secMatch = activeGlossarySec === "ALL" || item.s === activeGlossarySec;
+          const textMatch = !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q) || String(item.n) === q;
+          return secMatch && textMatch;
+        });
+
+        glossaryCountLabel.textContent = `Showing ${filtered.length} of 101 Frozen Keywords & Basic Concepts`;
+        glossaryGrid.innerHTML = filtered.map(item => `
+          <div class="term-card">
+            <div class="term-card-top">
+              <span class="term-num">#${item.n}</span>
+              <span class="term-sec">${item.s === "A" ? "Section A • Keyword" : "Section B • Basic Concept"}</span>
+            </div>
+            <div class="term-name">${item.t}</div>
+            <div class="term-def">${item.d}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("toggleGlossaryBtn").addEventListener("click", () => {
+        const drawer = document.getElementById("glossaryDrawer");
+        drawer.classList.toggle("open");
+        showToast(drawer.classList.contains("open") ? "101 Keywords & Basic Concepts Glossary Displayed" : "Glossary Collapsed");
+      });
+
+      document.querySelectorAll("[data-gsec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGlossarySec = btn.dataset.gsec;
+          document.querySelectorAll("[data-gsec]").forEach(b => b.classList.toggle("active", b === btn));
+          renderGlossary();
+        });
+      });
+
+      glossarySearchInput.addEventListener("input", renderGlossary);
+
+      // Download Standalone 101 Keywords & Basic Concepts Reference (.html)
+      document.getElementById("downloadPdf1RefBtn").addEventListener("click", () => {
+        const rows = FROZEN_101_TERMS.map(x => `
+          <tr>
+            <td style="padding:8px;border:1px solid #cbd5e1;font-weight:bold;">${x.n}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;">Section ${x.s}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;font-weight:bold;color:#1e1b4b;">${x.t}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;">${x.d}</td>
+          </tr>
+        `).join("");
+
+        const refHtml = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>101 Keywords & Basic Concepts — Prof. Madhukar Kasture</title></head>
+<body style="font-family:Arial,sans-serif;padding:28px;color:#0f172a;line-height:1.5;">
+  <h1 style="color:#00008b;">AI-Augmented Pedagogy: 101 Keywords &amp; Basic Concepts</h1>
+  <p><strong>Speaker:</strong> Prof. Madhukar Kasture (Professor Emeritus, JSPM University Pune)<br/>
+  <strong>Organised by:</strong> Sandip University, Nashik — School of Sciences | FDP Dates: 15–19 December, 2026</p>
+  <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;">
+    <thead><tr style="background:#ffcce6;color:#00008b;"><th style="padding:8px;border:1px solid #00008b;">No.</th><th style="padding:8px;border:1px solid #00008b;">Section</th><th style="padding:8px;border:1px solid #00008b;">Keyword / Concept</th><th style="padding:8px;border:1px solid #00008b;">Definition</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+</body></html>`;
+        triggerFileDownload(refHtml, "101_AI_Augmented_Pedagogy_Glossary_Prof_Kasture.html");
+        showToast("Downloaded 101 Keywords & Basic Concepts Reference (.html)");
+      });
+
+      // Toggle Literature References on Screen-01
+      const litRefsList = document.getElementById("litRefsList");
+      litRefsList.innerHTML = FDP_REFERENCES.map(r => `
+        <li>
+          <strong style="color:var(--gold-primary);">[${r.id}] (${r.tag}):</strong> ${r.title}<br/>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.url}</a>
+        </li>
+      `).join("");
+
+      document.getElementById("toggleLitRefsBtn").addEventListener("click", () => {
+        document.getElementById("litRefsDrawer").classList.toggle("open");
+      });
+
+      /* ======================================================================
+         9. SCREEN-02: 3D MULTICOLORED INFOGRAPHIC & SELECTABLE REFERENCES
+         ====================================================================== */
+      const iso3dGrid = document.getElementById("iso3dGrid");
+      const pillarInspector = document.getElementById("pillarInspector");
+      let selectedPillarId = "P1";
+
+      function render3DPillars() {
+        iso3dGrid.innerHTML = PILLAR_DATA.map(p => `
+          <div class="pillar-3d ${p.cls} ${p.id === selectedPillarId ? "selected" : ""}" data-pid="${p.id}">
+            <div class="pillar-badge">
+              <span>${p.level}</span>
+              <span>⏱️ ${p.time}</span>
+            </div>
+            <div class="pillar-title">${p.title}</div>
+            <div class="pillar-meta">${p.qs}</div>
+            <div class="pillar-bar-track">
+              <div class="pillar-bar-fill" style="width:${p.pct}%;"></div>
+            </div>
+          </div>
+        `).join("");
+
+        const activeP = PILLAR_DATA.find(x => x.id === selectedPillarId) || PILLAR_DATA[0];
+        const kwPills = activeP.keywords.map(kNum => {
+          const term = FROZEN_101_TERMS.find(t => t.n === kNum);
+          return term ? `<button type="button" class="kw-link" data-kw="${term.n}">#${term.n} ${term.t}</button>` : "";
+        }).join(" ");
+
+        pillarInspector.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+            <h3 style="color:var(--gold-primary);font-size:1.15rem;">${activeP.title} (${activeP.qs})</h3>
+            <button type="button" class="btn-gold" id="jumpFromPillarBtn">Explore ${activeP.qs} in Screen-03 →</button>
+          </div>
+          <p style="font-size:0.94rem;color:var(--text-cream);margin-bottom:12px;">${activeP.summary}</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--gold-warm);">Linked Frozen Concepts:</span>
+            ${kwPills}
+          </div>
+        `;
+
+        document.getElementById("jumpFromPillarBtn").addEventListener("click", () => {
+          activeQCat = activeP.catKey;
+          document.querySelectorAll("[data-qcat]").forEach(b => b.classList.toggle("active", b.dataset.qcat === activeQCat));
+          renderQuestions();
+          switchScreen("screen-03");
+        });
+      }
+
+      iso3dGrid.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-pid]");
+        if (card) {
+          selectedPillarId = card.dataset.pid;
+          render3DPillars();
+        }
+      });
+
+      document.querySelectorAll("[data-infoview]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.infoview;
+          document.querySelectorAll("[data-infoview]").forEach(b => {
+            b.className = b === btn ? "btn-gold" : "btn-outline-gold";
+          });
+          document.querySelectorAll(".pillar-3d").forEach(el => {
+            el.style.transform = mode === "timeline" ? "rotateX(0deg) rotateY(0deg)" : "";
+          });
+          showToast(mode === "timeline" ? "Switched to 90-Minute Timeline Bar View" : "Switched to 3D Isometric Architecture");
+        });
+      });
+
+      // Screen-02 Selectable References
+      const screen2RefsContainer = document.getElementById("screen2RefsContainer");
+      const selectedRefCount = document.getElementById("selectedRefCount");
+      const selectedRefSet = new Set(["R1", "R2", "R3"]);
+
+      function renderScreen2Refs() {
+        selectedRefCount.textContent = selectedRefSet.size;
+        screen2RefsContainer.innerHTML = FDP_REFERENCES.map(r => {
+          const isChecked = selectedRefSet.has(r.id);
+          return `
+            <div class="selectable-ref-item ${isChecked ? "checked" : ""}">
+              <input type="checkbox" data-refid="${r.id}" ${isChecked ? "checked" : ""} aria-label="Select ${r.id}" />
+              <div style="flex:1;">
+                <div style="font-size:0.75rem;font-weight:800;color:var(--gold-primary);margin-bottom:2px;">${r.id} • ${r.tag}</div>
+                <div style="font-size:0.88rem;color:var(--text-cream);margin-bottom:4px;">${r.title}</div>
+                <a href="${r.url}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;color:#93c5fd;word-break:break-all;">${r.url}</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      screen2RefsContainer.addEventListener("change", (e) => {
+        if (e.target.matches("[data-refid]")) {
+          const id = e.target.dataset.refid;
+          if (e.target.checked) selectedRefSet.add(id);
+          else selectedRefSet.delete(id);
+          renderScreen2Refs();
+        }
+      });
+
+      document.getElementById("toggleScreen2RefsBtn").addEventListener("click", () => {
+        const isHidden = screen2RefsContainer.style.display === "none";
+        screen2RefsContainer.style.display = isHidden ? "block" : "none";
+      });
+
+      document.getElementById("exportSelectedRefsBtn").addEventListener("click", () => {
+        const chosen = FDP_REFERENCES.filter(r => selectedRefSet.has(r.id));
+        if (!chosen.length) {
+          showToast("Select at least one reference checkbox first.");
+          return;
+        }
+        const text = chosen.map(r => `[${r.id}] ${r.title} — ${r.url}`).join("\n");
+        copyToClipboard(text, `Copied ${chosen.length} selected references to clipboard!`);
+      });
+
+      /* ======================================================================
+         10. SCREEN-03: 21 GUIDING QUESTIONS & 18-SUBJECT ILLUSTRATIONS
+         ====================================================================== */
+      const questionsContainer = document.getElementById("questionsContainer");
+      const subjectFilterSelect = document.getElementById("subjectFilterSelect");
+      const qJumpStrip = document.getElementById("qJumpStrip");
+      let activeQCat = "ALL";
+      let activeSubject = "ALL";
+
+      // Populate Subject Dropdowns (Screen-03 + Screen-04 Query Form)
+      const qrSubjectSelect = document.getElementById("qrSubject");
+      const qrQuestionRefSelect = document.getElementById("qrQuestionRef");
+
+      ALL_18_SUBJECTS.forEach(sub => {
+        const opt1 = document.createElement("option");
+        opt1.value = sub;
+        opt1.textContent = sub;
+        subjectFilterSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = sub;
+        opt2.textContent = sub;
+        qrSubjectSelect.appendChild(opt2);
+      });
+
+      const multiOpt = document.createElement("option");
+      multiOpt.value = "Multidisciplinary / Institutional";
+      multiOpt.textContent = "Multidisciplinary / Institutional";
+      qrSubjectSelect.appendChild(multiOpt);
+
+      const genQOpt = document.createElement("option");
+      genQOpt.value = "General AI-Augmented Pedagogy Implementation";
+      genQOpt.textContent = "General AI-Augmented Pedagogy Implementation";
+      qrQuestionRefSelect.appendChild(genQOpt);
+
+      GUIDING_QUESTIONS_21.forEach(q => {
+        const qOpt = document.createElement("option");
+        qOpt.value = `Q${q.qNum}: ${q.question}`;
+        qOpt.textContent = `Q${q.qNum} — ${q.question.slice(0, 74)}...`;
+        qrQuestionRefSelect.appendChild(qOpt);
+
+        const jBtn = document.createElement("button");
+        jBtn.type = "button";
+        jBtn.className = "q-jump-btn";
+        jBtn.textContent = `Q${q.qNum}`;
+        jBtn.addEventListener("click", () => {
+          activeQCat = "ALL";
+          activeSubject = "ALL";
+          subjectFilterSelect.value = "ALL";
+          document.querySelectorAll("[data-qcat]").forEach(b => b.classList.toggle("active", b.dataset.qcat === "ALL"));
+          renderQuestions();
+          const targetEl = document.getElementById(`question-block-${q.qNum}`);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        qJumpStrip.appendChild(jBtn);
+      });
+
+      function renderQuestions() {
+        const filtered = GUIDING_QUESTIONS_21.filter(q => {
+          const catOk = activeQCat === "ALL" || q.cat === activeQCat;
+          const subOk = activeSubject === "ALL" || q.subjects.some(s => s.name === activeSubject);
+          return catOk && subOk;
+        });
+
+        questionsContainer.innerHTML = filtered.map(q => {
+          const kwBadges = q.kws.map(kNum => {
+            const term = FROZEN_101_TERMS.find(t => t.n === kNum);
+            return term ? `<button type="button" class="kw-link" data-kw="${term.n}">#${term.n} ${term.t}</button>` : "";
+          }).join("");
+
+          const subjectCards = q.subjects.map(s => `
+            <div class="subject-card">
+              <div class="subject-card-header">
+                <span class="subject-tag">🎓 ${s.name}</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">${s.tag}</span>
+              </div>
+              <div class="subject-svg-box">
+                ${buildSubjectSvg(s.name, q.qNum, s.tag)}
+              </div>
+              <p class="subject-scenario"><strong>AI Pedagogical Application:</strong> ${s.scenario}</p>
+              <div class="subject-outcome"><strong>✓ Learning Impact:</strong> ${s.outcome}</div>
+            </div>
+          `).join("");
+
+          return `
+            <article id="question-block-${q.qNum}" class="porous-panel question-card">
+              <div class="q-header-meta">
+                <span class="q-num-badge">QUESTION ${q.qNum} OF 21</span>
+                <span class="q-cat-badge">${q.catLabel}</span>
+              </div>
+              <h3 class="q-title">${q.qNum}. ${q.question}</h3>
+              <div class="q-pedagogical-insight">
+                <strong style="color:var(--gold-primary);">Keynote Synthesis:</strong> ${q.insight}
+              </div>
+              <div class="q-keywords-row">
+                <span style="font-size:0.76rem;font-weight:800;color:var(--gold-warm);">Frozen Glossary Links:</span>
+                ${kwBadges}
+              </div>
+              <div class="subjects-dual-grid">
+                ${subjectCards}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-qcat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeQCat = btn.dataset.qcat;
+          document.querySelectorAll("[data-qcat]").forEach(b => b.classList.toggle("active", b === btn));
+          renderQuestions();
+        });
+      });
+
+      subjectFilterSelect.addEventListener("change", () => {
+        activeSubject = subjectFilterSelect.value;
+        renderQuestions();
+      });
+
+      /* ======================================================================
+         11. SCREEN-04: GRATITUDE, FEEDBACK & QUERY FORMS (EMAIL + WHATSAPP)
+         ====================================================================== */
+      let fbRating = 5;
+      const fbStars = document.querySelectorAll("#fbStars .star-pick");
+      const fbRatingLabel = document.getElementById("fbRatingLabel");
+
+      fbStars.forEach(star => {
+        star.addEventListener("click", () => {
+          fbRating = Number(star.dataset.val);
+          fbStars.forEach(s => s.classList.toggle("lit", Number(s.dataset.val) <= fbRating));
+          fbRatingLabel.textContent = `${fbRating} / 5 Stars`;
+        });
+      });
+
+      function buildFeedbackMessage() {
+        const name = document.getElementById("fbName").value.trim();
+        const dept = document.getElementById("fbDept").value.trim();
+        const highlight = document.getElementById("fbHighlight").value;
+        const comments = document.getElementById("fbComments").value.trim();
+        if (!name || !dept || !comments) {
+          showToast("Please fill in your Name, Department/Institution, and Feedback comments.");
+          return null;
+        }
+        return `FDP SESSION FEEDBACK — Augumentation of Pedagogy with the help of AI\n` +
+               `Organised by: Sandip University, Nashik (School of Sciences) | 15–19 Dec 2026\n` +
+               `Speaker: Prof. Madhukar Kasture\n\n` +
+               `Participant Name: ${name}\n` +
+               `Department & Institution: ${dept}\n` +
+               `Session Rating: ${fbRating}/5 Stars\n` +
+               `Most Impactful Module: ${highlight}\n` +
+               `Feedback & Reflections: ${comments}`;
+      }
+
+      document.getElementById("sendFbEmailBtn").addEventListener("click", () => {
+        const msg = buildFeedbackMessage();
+        if (!msg) return;
+        const subject = encodeURIComponent("FDP Session Feedback: Augmentation of Pedagogy with AI (Sandip University)");
+        const body = encodeURIComponent(msg);
+        window.open(`mailto:mkasture1963@gmail.com?subject=${subject}&body=${body}`, "_blank");
+        showToast("Opening Email client to mkasture1963@gmail.com...");
+      });
+
+      document.getElementById("sendFbWaBtn").addEventListener("click", () => {
+        const msg = buildFeedbackMessage();
+        if (!msg) return;
+        window.open(`https://wa.me/917588170180?text=${encodeURIComponent(msg)}`, "_blank");
+        showToast("Opening WhatsApp to +91 7588170180...");
+      });
+
+      function buildQueryMessage() {
+        const name = document.getElementById("qrName").value.trim();
+        const contact = document.getElementById("qrContact").value.trim();
+        const subject = document.getElementById("qrSubject").value;
+        const qRef = document.getElementById("qrQuestionRef").value;
+        const text = document.getElementById("qrText").value.trim();
+        if (!name || !contact || !text) {
+          showToast("Please enter your Name, Contact details, and Query.");
+          return null;
+        }
+        return `ACADEMIC QUERY — FDP: Augmentation of Pedagogy with the help of AI\n` +
+               `Addressed to: Prof. Madhukar Kasture (Sandip University Nashik FDP)\n\n` +
+               `From: ${name}\n` +
+               `Contact: ${contact}\n` +
+               `Academic Discipline: ${subject}\n` +
+               `Reference Question: ${qRef}\n` +
+               `Query Details: ${text}`;
+      }
+
+      document.getElementById("sendQrEmailBtn").addEventListener("click", () => {
+        const msg = buildQueryMessage();
+        if (!msg) return;
+        const subject = encodeURIComponent("FDP Academic Query: AI-Augmented Pedagogy — Prof. Madhukar Kasture");
+        const body = encodeURIComponent(msg);
+        window.open(`mailto:mkasture1963@gmail.com?subject=${subject}&body=${body}`, "_blank");
+        showToast("Opening Email client to mkasture1963@gmail.com...");
+      });
+
+      document.getElementById("sendQrWaBtn").addEventListener("click", () => {
+        const msg = buildQueryMessage();
+        if (!msg) return;
+        window.open(`https://wa.me/917588170180?text=${encodeURIComponent(msg)}`, "_blank");
+        showToast("Opening WhatsApp to +91 7588170180...");
+      });
+
+      /* ======================================================================
+         12. CLIPBOARD & COMPLETE STANDALONE HTML DOWNLOAD
+         ====================================================================== */
+      function copyToClipboard(text, toastMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(toastMsg);
+        } catch (err) {
+          showToast("Copy action triggered.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyToClipboard(btn.dataset.copy, `Copied "${btn.dataset.copy}" to clipboard!`);
+        });
+      });
+
+      function triggerFileDownload(htmlContent, filename) {
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      document.getElementById("downloadCompleteHtmlBtn").addEventListener("click", () => {
+        const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        triggerFileDownload(fullDoc, "AI_Augmented_Pedagogy_FDP_Prof_Kasture.html");
+        showToast("Downloaded complete standalone HTML file!");
+      });
+
+      /* ======================================================================
+         13. INITIALIZE ALL MODULES
+         ====================================================================== */
+      renderGlossary();
+      render3DPillars();
+      renderScreen2Refs();
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>
